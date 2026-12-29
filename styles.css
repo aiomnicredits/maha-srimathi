@@ -1228,6 +1228,16 @@ button, input, select, textarea {
   margin-top: auto;
 }
 
+/* Center Hyderabad Finale Host card cleanly on final row */
+.district-card.finale-host {
+  grid-column: 1 / -1;
+  max-width: 440px;
+  width: 100%;
+  justify-self: center;
+  border-color: var(--gold-bright);
+  background: linear-gradient(160deg, rgba(84, 8, 28, 0.94) 0%, rgba(11, 77, 53, 0.34) 55%, rgba(28, 0, 7, 0.96) 100%);
+}
+
 /* ==========================================================================
    THE ROYAL JOURNEY (3-STAGE TIMELINE)
    ========================================================================== */

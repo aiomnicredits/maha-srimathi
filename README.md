@@ -2,7 +2,7 @@
 
 Official website for **Mahaa Srimathi Telangana** — *Our Telangana, Our Culture*.
 
-A traditional, royal, and culturally rich single-page website celebrating Telangana's silk heritage, classical artistry, Bathukamma traditions, and inspiring women across 6 districts (Warangal, Khammam, Karimnagar, Adilabad, Ranga Reddy, and Hyderabad), culminating in the Grand Finale in Hyderabad.
+A traditional, royal, and culturally rich single-page website celebrating Telangana's silk heritage, classical artistry, Bathukamma traditions, and inspiring women across 7 districts (Warangal, Khammam, Karimnagar, Adilabad, Ranga Reddy, Mahabubnagar, and Hyderabad), culminating in the Grand Finale in Hyderabad.
 
 ## Structure
 - `index.html` — Semantic page structure with inline SVG crowns, lotus motifs, brass diyas, and Charminar silhouette.

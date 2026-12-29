@@ -230,6 +230,7 @@ function initRegistrationForm() {
     Karimnagar: 'KRM',
     Adilabad: 'ADB',
     'Ranga Reddy': 'RRD',
+    Mahabubnagar: 'MBN',
     Hyderabad: 'HYD',
   };
 
