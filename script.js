@@ -137,22 +137,22 @@ function initHeritageTabs() {
       title: 'Handloom Silk & Temple Gold',
       text: 'Every contestant celebrates Telangana’s living loom traditions — Pochampally Ikat, Gadwal, Narayanpet, and Kanjeevaram silk sarees — paired with Kemp temple harams, vaddanams, fragrant jasmine gajras, and auspicious kumkum bindis.',
       tags: ['Pochampally Ikat', 'Gadwal Zari', 'Temple Jewelry', 'Jasmine Gajra'],
-      main: 'assets/traditional-pochampally-queen.jpg',
-      overlap: 'assets/culture-bathukamma.jpg',
+      main: 'assets/saffron-silk-portrait.jpg',
+      overlap: 'assets/silk-sarees-zari.jpg',
     },
     talent: {
       title: 'Classical Art, Dance & Soulful Eloquence',
       text: 'From Kuchipudi and Perini rhythms to Bathukamma folk melodies, storytelling, and heartfelt Telugu expression, the stage honours women whose artistry keeps Telangana’s living culture vibrant across generations.',
       tags: ['Classical Dance', 'Bathukamma Songs', 'Storytelling', 'Stage Grace'],
       main: 'assets/dance-1.jpg',
-      overlap: 'assets/dance-2.jpg',
+      overlap: 'assets/marigold-diya-gala.jpg',
     },
     empowerment: {
       title: 'Dignity, Family Values & Leadership',
       text: 'Mahaa Srimathi Telangana empowers homemakers, educators, artists, and entrepreneurs alike — proving that deep-rooted traditional values and fearless modern confidence shine brighter together beneath a royal crown.',
       tags: ['Confidence', 'Community Pride', 'Family Values', 'Statewide Voice'],
-      main: 'assets/traditional-diya-queen.jpg',
-      overlap: 'assets/royal-crown-velvet.jpg',
+      main: 'assets/traditional-pochampally-queen.jpg',
+      overlap: 'assets/palace-durbar-hall.jpg',
     },
   };
 
