@@ -12,6 +12,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initRegistrationForm();
   initGalleryFiltersAndLightbox();
   initGoldenBokeh();
+  initRoyalAmbientCanvas();
+  initScrollProgress();
+  initCursorGlow();
 });
 
 /* --------------------------------------------------------------------------
@@ -498,4 +501,219 @@ function initGoldenBokeh() {
       draw();
     }
   });
+}
+
+/* --------------------------------------------------------------------------
+   9. Full-Page Royal Ambient Canvas (Gold Embers + Drifting Bathukamma Petals)
+   -------------------------------------------------------------------------- */
+function initRoyalAmbientCanvas() {
+  const canvas = document.getElementById('royalAmbientCanvas');
+  if (!canvas) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+
+  const resize = () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  };
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  const isMobile = window.innerWidth < 768;
+  const emberCount = isMobile ? 22 : 46;
+  const petalCount = isMobile ? 8 : 16;
+
+  // Rising golden embers & sacred lamp sparks
+  const embers = Array.from({ length: emberCount }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: 1 + Math.random() * 2.8,
+    vy: 0.25 + Math.random() * 0.55,
+    swayAmp: 0.25 + Math.random() * 0.45,
+    phase: Math.random() * Math.PI * 2,
+    alpha: 0.2 + Math.random() * 0.55,
+    hue: Math.random() > 0.3 ? '243, 211, 122' : '255, 196, 92',
+  }));
+
+  // Softly tumbling Bathukamma marigold, jasmine & crimson petals
+  const petalPalette = [
+    'rgba(243, 183, 66, 0.32)',  // Marigold gold
+    'rgba(255, 245, 220, 0.24)', // Jasmine ivory
+    'rgba(212, 175, 55, 0.28)',  // Antique gold
+    'rgba(186, 36, 72, 0.26)',   // Deep rose/celosia
+  ];
+  const petals = Array.from({ length: petalCount }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    size: 5 + Math.random() * 7.5,
+    vy: 0.35 + Math.random() * 0.55,
+    vx: 0.15 + Math.random() * 0.35,
+    angle: Math.random() * Math.PI * 2,
+    spin: (Math.random() - 0.5) * 0.025,
+    wobble: Math.random() * Math.PI * 2,
+    color: petalPalette[Math.floor(Math.random() * petalPalette.length)],
+  }));
+
+  // Subtle falling gold star-sparkle streaks
+  const sparkles = Array.from({ length: isMobile ? 4 : 8 }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.02 + Math.random() * 0.03,
+    size: 4 + Math.random() * 6,
+  }));
+
+  let rafId = null;
+  const drawStar = (cx, cy, size, alpha) => {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#FFF3C4';
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      ctx.lineTo(0, -size);
+      ctx.lineTo(size * 0.24, -size * 0.24);
+      ctx.rotate(Math.PI / 2);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  };
+
+  const render = () => {
+    ctx.clearRect(0, 0, width, height);
+
+    // Draw drifting marigold/jasmine petals
+    for (const pt of petals) {
+      pt.y += pt.vy;
+      pt.wobble += 0.015;
+      pt.x += pt.vx + Math.sin(pt.wobble) * 0.4;
+      pt.angle += pt.spin;
+
+      if (pt.y > height + 30) {
+        pt.y = -25;
+        pt.x = Math.random() * width;
+      }
+      if (pt.x > width + 30) pt.x = -25;
+
+      ctx.save();
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate(pt.angle);
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.moveTo(0, -pt.size);
+      ctx.bezierCurveTo(pt.size * 0.75, -pt.size * 0.6, pt.size * 0.65, pt.size * 0.6, 0, pt.size);
+      ctx.bezierCurveTo(-pt.size * 0.65, pt.size * 0.6, -pt.size * 0.75, -pt.size * 0.6, 0, -pt.size);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Draw rising golden embers
+    for (const em of embers) {
+      em.y -= em.vy;
+      em.phase += 0.02;
+      em.x += Math.sin(em.phase) * em.swayAmp;
+
+      if (em.y < -16) {
+        em.y = height + 16;
+        em.x = Math.random() * width;
+      }
+
+      const twinkle = em.alpha * (0.55 + 0.45 * Math.sin(em.phase * 1.4));
+      const grad = ctx.createRadialGradient(em.x, em.y, 0, em.x, em.y, em.r * 3.5);
+      grad.addColorStop(0, `rgba(${em.hue}, ${twinkle})`);
+      grad.addColorStop(0.5, `rgba(${em.hue}, ${twinkle * 0.4})`);
+      grad.addColorStop(1, `rgba(${em.hue}, 0)`);
+
+      ctx.beginPath();
+      ctx.fillStyle = grad;
+      ctx.arc(em.x, em.y, em.r * 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Draw twinkling 4-point royal diamond stars
+    for (const sp of sparkles) {
+      sp.phase += sp.speed;
+      const a = Math.max(0, Math.sin(sp.phase)) * 0.65;
+      if (a > 0.02) {
+        drawStar(sp.x, sp.y, sp.size * (0.5 + a * 0.6), a);
+      } else if (Math.sin(sp.phase - sp.speed) >= 0 && Math.sin(sp.phase) < 0) {
+        sp.x = Math.random() * width;
+        sp.y = Math.random() * height;
+      }
+    }
+
+    rafId = requestAnimationFrame(render);
+  };
+
+  render();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!document.hidden && !rafId) {
+      render();
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   10. Golden Scroll Progress Ribbon
+   -------------------------------------------------------------------------- */
+function initScrollProgress() {
+  const bar = document.getElementById('royalScrollProgress');
+  if (!bar) return;
+
+  const update = () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+    bar.style.width = `${pct}%`;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+/* --------------------------------------------------------------------------
+   11. Subtle Interactive Golden Lantern Cursor Glow (Desktop Only)
+   -------------------------------------------------------------------------- */
+function initCursorGlow() {
+  const glow = document.getElementById('royalCursorGlow');
+  if (!glow) return;
+  if (window.matchMedia('(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+
+  let tx = -500;
+  let ty = -500;
+  let cx = -500;
+  let cy = -500;
+  let started = false;
+
+  document.addEventListener('mousemove', (e) => {
+    tx = e.clientX - 190;
+    ty = e.clientY - 190;
+    if (!started) {
+      cx = tx;
+      cy = ty;
+      glow.classList.add('active');
+      started = true;
+    }
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', () => {
+    glow.classList.remove('active');
+  });
+
+  const step = () => {
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    glow.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
