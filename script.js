@@ -1,211 +1,256 @@
 /* ==========================================================================
-   MAHAA SRIMATHI TELANGANA — Interactive Royal Experience
+   MAHAA SRIMATHI TELANGANA — Royal Palace Interactive Experience
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initStickyHeader();
-  initMobileMenu();
-  initHeroShowcase();
-  initScrollReveal();
-  initActiveNavTracking();
+  initRoyalCurtain();
+  initFloatingNav();
+  initHeroArchShowcase();
+  initHeritageTabs();
+  initScrollReveals();
+  initActiveLinks();
   initDistrictPreselect();
   initRegistrationForm();
-  initGalleryFiltersAndLightbox();
-  initGoldenBokeh();
-  initRoyalAmbientCanvas();
+  initGallery();
+  initDiyaDustCanvas();
   initScrollProgress();
-  initCursorGlow();
+  initCursorLantern();
 });
 
 /* --------------------------------------------------------------------------
-   1. Sticky Header on Scroll
+   A. Opening Royal Curtain Preloader (2 Seconds, Click to Skip)
    -------------------------------------------------------------------------- */
-function initStickyHeader() {
-  const header = document.getElementById('siteHeader');
-  if (!header) return;
-
-  const onScroll = () => {
-    header.classList.toggle('scrolled', window.scrollY > 36);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-}
-
-/* --------------------------------------------------------------------------
-   2. Mobile Navigation Drawer
-   -------------------------------------------------------------------------- */
-function initMobileMenu() {
-  const toggle = document.getElementById('menuToggle');
-  const drawer = document.getElementById('mobileNav');
-  if (!toggle || !drawer) return;
-
-  const closeMenu = () => {
-    drawer.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    drawer.setAttribute('aria-hidden', 'true');
-  };
-
-  toggle.addEventListener('click', () => {
-    const isOpen = drawer.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(isOpen));
-    drawer.setAttribute('aria-hidden', String(!isOpen));
-  });
-
-  drawer.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeMenu);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMenu();
-  });
-}
-
-/* --------------------------------------------------------------------------
-   2b. Hero Traditional Portrait Cross-Fade Showcase
-   -------------------------------------------------------------------------- */
-function initHeroShowcase() {
-  const container = document.getElementById('heroShowcase');
-  if (!container) return;
-
-  const slides = Array.from(container.querySelectorAll('.hero-slide'));
-  const dots = Array.from(container.querySelectorAll('.hero-dot'));
-  const chip = document.getElementById('heroCaptionChip');
-  if (slides.length < 2) return;
-
-  let current = 0;
-  let timer = null;
-
-  const goTo = (index) => {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((s, i) => s.classList.toggle('active', i === current));
-    dots.forEach((d, i) => d.classList.toggle('active', i === current));
-    if (chip) {
-      chip.textContent = slides[current].getAttribute('data-caption') || '';
-    }
-  };
-
-  const startAuto = () => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    stopAuto();
-    timer = setInterval(() => goTo(current + 1), 5000);
-  };
-
-  const stopAuto = () => {
-    if (timer) {
-      clearInterval(timer);
-      timer = null;
-    }
-  };
-
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      const idx = Number(dot.getAttribute('data-slide'));
-      goTo(idx);
-      startAuto();
-    });
-  });
-
-  container.addEventListener('mouseenter', stopAuto);
-  container.addEventListener('mouseleave', startAuto);
-
-  startAuto();
-}
-
-/* --------------------------------------------------------------------------
-   3. Royal Scroll Reveal Animations (IntersectionObserver)
-   -------------------------------------------------------------------------- */
-function initScrollReveal() {
-  const items = document.querySelectorAll('.reveal');
-  if (!items.length) return;
-
-  if (!('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('visible'));
+function initRoyalCurtain() {
+  const curtain = document.getElementById('royalCurtain');
+  if (!curtain) {
+    document.body.classList.remove('curtain-lock');
     return;
   }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
-  );
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    curtain.classList.add('done');
+    document.body.classList.remove('curtain-lock');
+    return;
+  }
 
-  items.forEach((el) => observer.observe(el));
-}
-
-/* --------------------------------------------------------------------------
-   4. Active Navigation Link Tracking
-   -------------------------------------------------------------------------- */
-function initActiveNavTracking() {
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-
-  if (!sections.length) return;
-
-  const updateActive = () => {
-    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
-    let currentId = sections[0].id;
-    if (nearBottom) {
-      currentId = 'contact';
-    } else {
-      const scrollPos = window.scrollY + 140;
-      sections.forEach((sec) => {
-        if (sec.offsetTop <= scrollPos) {
-          currentId = sec.id;
-        }
-      });
-    }
-    navLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
-    });
+  let opened = false;
+  const openCurtain = () => {
+    if (opened) return;
+    opened = true;
+    curtain.classList.add('opening');
+    document.body.classList.remove('curtain-lock');
+    setTimeout(() => {
+      curtain.classList.add('done');
+    }, 1200);
   };
 
-  window.addEventListener('scroll', updateActive, { passive: true });
-  updateActive();
+  setTimeout(openCurtain, 1850);
+  curtain.addEventListener('click', openCurtain);
 }
 
 /* --------------------------------------------------------------------------
-   5. District Audition -> Pre-select District in Registration Form
+   B. Floating Glassmorphic Nav & Mobile Drawer
+   -------------------------------------------------------------------------- */
+function initFloatingNav() {
+  const nav = document.getElementById('floatingNav');
+  const burger = document.getElementById('mobileBurger');
+  const drawer = document.getElementById('mobileDrawer');
+
+  if (nav) {
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  if (burger && drawer) {
+    const close = () => {
+      drawer.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+    };
+    burger.addEventListener('click', () => {
+      const open = drawer.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('aria-hidden', String(!open));
+    });
+    drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  }
+}
+
+/* --------------------------------------------------------------------------
+   C. Hero Royal Arch 3-Portrait Cross-Fade Showcase
+   -------------------------------------------------------------------------- */
+function initHeroArchShowcase() {
+  const box = document.getElementById('heroArchShowcase');
+  const pill = document.getElementById('archCaptionPill');
+  const dots = Array.from(document.querySelectorAll('.arch-dot'));
+  if (!box) return;
+
+  const slides = Array.from(box.querySelectorAll('.arch-slide'));
+  if (slides.length < 2) return;
+
+  let idx = 0;
+  let timer = null;
+
+  const show = (i) => {
+    idx = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => s.classList.toggle('active', n === idx));
+    dots.forEach((d, n) => d.classList.toggle('active', n === idx));
+    if (pill) pill.textContent = slides[idx].getAttribute('data-label') || '';
+  };
+
+  const start = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    stop();
+    timer = setInterval(() => show(idx + 1), 5200);
+  };
+  const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+
+  dots.forEach((d) => {
+    d.addEventListener('click', () => {
+      show(Number(d.getAttribute('data-slide')));
+      start();
+    });
+  });
+
+  box.addEventListener('mouseenter', stop);
+  box.addEventListener('mouseleave', start);
+  start();
+}
+
+/* --------------------------------------------------------------------------
+   D. Interactive "3 Pillars of Heritage" Tabs (Smooth Copy & Image Cross-Fade)
+   -------------------------------------------------------------------------- */
+function initHeritageTabs() {
+  const tabs = document.querySelectorAll('.pillar-tab');
+  const panel = document.getElementById('pillarPanel');
+  const titleEl = document.getElementById('pillarTitle');
+  const textEl = document.getElementById('pillarText');
+  const tagsEl = document.getElementById('pillarHighlights');
+  const mainImg = document.getElementById('pillarMainImg');
+  const overlapImg = document.getElementById('pillarOverlapImg');
+  if (!tabs.length || !panel) return;
+
+  const content = {
+    handloom: {
+      title: 'Handloom Silk & Temple Gold',
+      text: 'Every contestant celebrates Telangana’s living loom traditions — Pochampally Ikat, Gadwal, Narayanpet, and Kanjeevaram silk sarees — paired with Kemp temple harams, vaddanams, fragrant jasmine gajras, and auspicious kumkum bindis.',
+      tags: ['Pochampally Ikat', 'Gadwal Zari', 'Temple Jewelry', 'Jasmine Gajra'],
+      main: 'assets/traditional-pochampally-queen.jpg',
+      overlap: 'assets/culture-bathukamma.jpg',
+    },
+    talent: {
+      title: 'Classical Art, Dance & Soulful Eloquence',
+      text: 'From Kuchipudi and Perini rhythms to Bathukamma folk melodies, storytelling, and heartfelt Telugu expression, the stage honours women whose artistry keeps Telangana’s living culture vibrant across generations.',
+      tags: ['Classical Dance', 'Bathukamma Songs', 'Storytelling', 'Stage Grace'],
+      main: 'assets/dance-1.jpg',
+      overlap: 'assets/dance-2.jpg',
+    },
+    empowerment: {
+      title: 'Dignity, Family Values & Leadership',
+      text: 'Mahaa Srimathi Telangana empowers homemakers, educators, artists, and entrepreneurs alike — proving that deep-rooted traditional values and fearless modern confidence shine brighter together beneath a royal crown.',
+      tags: ['Confidence', 'Community Pride', 'Family Values', 'Statewide Voice'],
+      main: 'assets/traditional-diya-queen.jpg',
+      overlap: 'assets/royal-crown-velvet.jpg',
+    },
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.getAttribute('data-pillar');
+      const data = content[key];
+      if (!data || tab.classList.contains('active')) return;
+
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+
+      panel.classList.add('switching');
+      if (mainImg) mainImg.style.opacity = '0.25';
+      if (overlapImg) overlapImg.style.opacity = '0.25';
+
+      setTimeout(() => {
+        if (titleEl) titleEl.textContent = data.title;
+        if (textEl) textEl.textContent = data.text;
+        if (tagsEl) tagsEl.innerHTML = data.tags.map((t) => `<span>${t}</span>`).join('');
+        if (mainImg) { mainImg.src = data.main; mainImg.style.opacity = '1'; }
+        if (overlapImg) { overlapImg.src = data.overlap; overlapImg.style.opacity = '1'; }
+        panel.classList.remove('switching');
+      }, 220);
+    });
+  });
+}
+
+/* --------------------------------------------------------------------------
+   E. Scroll Reveals & Active Nav Highlighting
+   -------------------------------------------------------------------------- */
+function initScrollReveals() {
+  const els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) {
+    els.forEach((el) => el.classList.add('visible'));
+    return;
+  }
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+  els.forEach((el) => obs.observe(el));
+}
+
+function initActiveLinks() {
+  const links = Array.from(document.querySelectorAll('.nav-menu a[href^="#"]'));
+  const targets = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!targets.length) return;
+
+  const update = () => {
+    const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
+    let id = targets[0].id;
+    if (nearBottom) {
+      id = 'register';
+    } else {
+      const y = window.scrollY + 150;
+      targets.forEach((sec) => { if (sec.offsetTop <= y) id = sec.id; });
+    }
+    links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+/* --------------------------------------------------------------------------
+   F. District Invitation Door -> Pre-Select in Form
    -------------------------------------------------------------------------- */
 function initDistrictPreselect() {
-  const districtSelect = document.getElementById('regDistrict');
-  const districtGroup = districtSelect ? districtSelect.closest('.form-group') : null;
+  const select = document.getElementById('regDistrict');
+  const field = select ? select.closest('.field') : null;
   const regSection = document.getElementById('register');
-  const formEl = document.getElementById('registrationForm');
-  const successEl = document.getElementById('regSuccess');
+  const form = document.getElementById('registrationForm');
+  const done = document.getElementById('regDone');
 
   document.querySelectorAll('[data-select-district]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const city = btn.getAttribute('data-select-district');
 
-      // Show form if user previously completed one
-      if (formEl && successEl && successEl.classList.contains('show')) {
-        successEl.classList.remove('show');
-        formEl.style.display = 'block';
+      if (form && done && done.classList.contains('show')) {
+        done.classList.remove('show');
+        form.style.display = 'block';
       }
-
-      if (districtSelect && city) {
-        districtSelect.value = city;
+      if (select && city) select.value = city;
+      if (regSection) regSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (field) {
+        field.classList.remove('pulse');
+        void field.offsetWidth;
+        field.classList.add('pulse');
       }
-
-      if (regSection) {
-        regSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-
-      if (districtGroup) {
-        districtGroup.classList.remove('highlight-pulse');
-        void districtGroup.offsetWidth; // trigger reflow
-        districtGroup.classList.add('highlight-pulse');
-      }
-
       setTimeout(() => {
         const nameInput = document.getElementById('regName');
         if (nameInput) nameInput.focus({ preventScroll: true });
@@ -215,19 +260,18 @@ function initDistrictPreselect() {
 }
 
 /* --------------------------------------------------------------------------
-   6. Registration Form Validation & Royal Confirmation
+   G. Registration Form Validation & WhatsApp Handoff
    -------------------------------------------------------------------------- */
 function initRegistrationForm() {
   const form = document.getElementById('registrationForm');
-  const successBox = document.getElementById('regSuccess');
-  const regIdEl = document.getElementById('regIdCode');
-  const summaryEl = document.getElementById('regSuccessSummary');
-  const whatsappConfirmBtn = document.getElementById('whatsappConfirmBtn');
-  const registerAnotherBtn = document.getElementById('registerAnotherBtn');
+  const done = document.getElementById('regDone');
+  const refCode = document.getElementById('regRefCode');
+  const summary = document.getElementById('regDoneSummary');
+  const waBtn = document.getElementById('waConfirmLink');
+  const resetBtn = document.getElementById('regResetBtn');
+  if (!form || !done) return;
 
-  if (!form || !successBox) return;
-
-  const districtCodes = {
+  const codes = {
     Warangal: 'WGL',
     Khammam: 'KHM',
     Karimnagar: 'KRM',
@@ -236,15 +280,11 @@ function initRegistrationForm() {
     Mahabubnagar: 'MBN',
     Hyderabad: 'HYD',
   };
-
-  const setError = (id, msg) => {
-    const err = document.getElementById(id);
-    if (err) err.textContent = msg;
-  };
+  const setErr = (id, msg) => { const el = document.getElementById(id); if (el) el.textContent = msg; };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-
     const name = document.getElementById('regName').value.trim();
     const age = Number(document.getElementById('regAge').value);
     const phone = document.getElementById('regPhone').value.replace(/\D/g, '');
@@ -252,468 +292,228 @@ function initRegistrationForm() {
     const district = document.getElementById('regDistrict').value;
     const talent = document.getElementById('regTalent').value.trim();
 
-    let valid = true;
+    let ok = true;
+    if (name.length < 2) { setErr('errName', 'Please enter your full name.'); ok = false; } else setErr('errName', '');
+    if (!age || age < 18 || age > 65) { setErr('errAge', 'Enter a valid age (18–65).'); ok = false; } else setErr('errAge', '');
+    if (phone.length < 10 || phone.length > 12) { setErr('errPhone', 'Enter a valid 10-digit phone number.'); ok = false; } else setErr('errPhone', '');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setErr('errEmail', 'Enter a valid email address.'); ok = false; } else setErr('errEmail', '');
+    if (!district) { setErr('errDistrict', 'Please select your district.'); ok = false; } else setErr('errDistrict', '');
+    if (talent.length < 10) { setErr('errTalent', 'Share a brief introduction & traditional talent.'); ok = false; } else setErr('errTalent', '');
+    if (!ok) return;
 
-    if (name.length < 2) {
-      setError('errName', 'Please enter your full name.');
-      valid = false;
-    } else setError('errName', '');
-
-    if (!age || age < 18 || age > 65) {
-      setError('errAge', 'Please enter a valid age between 18 and 65.');
-      valid = false;
-    } else setError('errAge', '');
-
-    if (phone.length < 10 || phone.length > 12) {
-      setError('errPhone', 'Please enter a valid 10-digit phone number.');
-      valid = false;
-    } else setError('errPhone', '');
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError('errEmail', 'Please enter a valid email address.');
-      valid = false;
-    } else setError('errEmail', '');
-
-    if (!district) {
-      setError('errDistrict', 'Please select your audition city / district.');
-      valid = false;
-    } else setError('errDistrict', '');
-
-    if (talent.length < 10) {
-      setError('errTalent', 'Please share a brief intro about your traditional talent or passion.');
-      valid = false;
-    } else setError('errTalent', '');
-
-    if (!valid) return;
-
-    const code = districtCodes[district] || 'TS';
-    const rand = String(Math.floor(100 + Math.random() * 900));
-    const regId = `MST-${code}-${rand}`;
-
-    // Save locally so the user has a reference
+    const id = `MST-${codes[district] || 'TS'}-${Math.floor(100 + Math.random() * 900)}`;
     try {
-      const existing = JSON.parse(localStorage.getItem('mst_registrations') || '[]');
-      existing.push({ regId, name, age, phone, email, district, talent, submittedAt: new Date().toISOString() });
-      localStorage.setItem('mst_registrations', JSON.stringify(existing));
-    } catch (_) {
-      // Ignore storage errors in restricted browsing modes
-    }
+      const saved = JSON.parse(localStorage.getItem('mst_registrations') || '[]');
+      saved.push({ id, name, age, phone, email, district, talent, at: new Date().toISOString() });
+      localStorage.setItem('mst_registrations', JSON.stringify(saved));
+    } catch (_) {}
 
-    if (regIdEl) regIdEl.textContent = regId;
-    if (summaryEl) {
-      summaryEl.innerHTML =
-        `Thank you, <strong>${escapeHtml(name)}</strong>! Your registration request for the ` +
-        `<strong>${escapeHtml(district)}</strong> District Audition has been prepared. ` +
-        `Please confirm your slot directly on WhatsApp or call <strong>9966504449</strong> for audition timings and venue details.`;
+    if (refCode) refCode.textContent = id;
+    if (summary) {
+      summary.innerHTML = `Namaskaram, <strong>${esc(name)}</strong>! Your royal invitation request for <strong>${esc(district)}</strong> has been prepared. Confirm your audition slot on WhatsApp or call <strong>9966504449</strong>.`;
     }
-
-    const waMsg = encodeURIComponent(
-      `Namaskaram! I would like to confirm my registration for Mahaa Srimathi Telangana.\n` +
-      `Reference ID: ${regId}\n` +
-      `Name: ${name}\n` +
-      `Age: ${age}\n` +
-      `Phone: ${phone}\n` +
-      `Email: ${email}\n` +
-      `District: ${district}\n` +
-      `Traditional Talent / Intro: ${talent}`
-    );
-    if (whatsappConfirmBtn) {
-      whatsappConfirmBtn.href = `https://wa.me/919966504449?text=${waMsg}`;
+    if (waBtn) {
+      const msg = encodeURIComponent(
+        `Namaskaram! I would like to confirm my Mahaa Srimathi Telangana registration.\nReference ID: ${id}\nName: ${name}\nAge: ${age}\nPhone: ${phone}\nEmail: ${email}\nDistrict: ${district}\nTalent / Intro: ${talent}`
+      );
+      waBtn.href = `https://wa.me/919966504449?text=${msg}`;
     }
 
     form.style.display = 'none';
-    successBox.classList.add('show');
-    successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    done.classList.add('show');
+    done.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
-  if (registerAnotherBtn) {
-    registerAnotherBtn.addEventListener('click', () => {
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
       form.reset();
-      successBox.classList.remove('show');
+      done.classList.remove('show');
       form.style.display = 'block';
     });
   }
 }
 
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
 /* --------------------------------------------------------------------------
-   7. Gallery Category Filters & Lightbox Viewer
+   H. Masonry Gallery Filters & Lightbox
    -------------------------------------------------------------------------- */
-function initGalleryFiltersAndLightbox() {
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const items = Array.from(document.querySelectorAll('.gallery-item'));
-  const lightbox = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightboxImg');
-  const lbCaption = document.getElementById('lightboxCaption');
-  const lbClose = document.getElementById('lightboxClose');
-  const lbPrev = document.getElementById('lightboxPrev');
-  const lbNext = document.getElementById('lightboxNext');
+function initGallery() {
+  const tabs = document.querySelectorAll('.g-tab');
+  const tiles = Array.from(document.querySelectorAll('.gallery-tile'));
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCaption');
+  const lbClose = document.getElementById('lbClose');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+  if (!tiles.length) return;
 
-  if (!items.length) return;
+  let current = 0;
+  const visibleTiles = () => tiles.filter((t) => !t.classList.contains('hidden'));
 
-  let activeIndex = 0;
-
-  const getVisibleItems = () => items.filter((it) => !it.classList.contains('hidden'));
-
-  filterBtns.forEach((btn) => {
+  tabs.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const filter = btn.getAttribute('data-filter');
-      filterBtns.forEach((b) => b.classList.remove('active'));
+      const f = btn.getAttribute('data-filter');
+      tabs.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-
-      items.forEach((item) => {
-        const cat = item.getAttribute('data-category');
-        const show = filter === 'all' || cat === filter;
-        item.classList.toggle('hidden', !show);
-      });
+      tiles.forEach((t) => t.classList.toggle('hidden', !(f === 'all' || t.getAttribute('data-category') === f)));
     });
   });
 
-  const openLightbox = (item) => {
-    if (!lightbox || !lbImg || !lbCaption) return;
-    const visible = getVisibleItems();
-    activeIndex = visible.indexOf(item);
-    const img = item.querySelector('img');
-    const title = item.querySelector('h4');
-    const tag = item.querySelector('.gallery-overlay span');
-
-    lbImg.src = img ? img.src : '';
-    lbImg.alt = img ? img.alt : '';
-    lbCaption.textContent = `${tag ? tag.textContent + ' — ' : ''}${title ? title.textContent : ''}`;
-    lightbox.classList.add('open');
+  const open = (tile) => {
+    const list = visibleTiles();
+    current = list.indexOf(tile);
+    const img = tile.querySelector('img');
+    const tag = tile.querySelector('.gallery-meta span');
+    const h4 = tile.querySelector('.gallery-meta h4');
+    if (lbImg) { lbImg.src = img ? img.src : ''; lbImg.alt = img ? img.alt : ''; }
+    if (lbCap) lbCap.textContent = `${tag ? tag.textContent + ' — ' : ''}${h4 ? h4.textContent : ''}`;
+    if (lb) lb.classList.add('open');
     document.body.style.overflow = 'hidden';
   };
-
-  const closeLightbox = () => {
-    if (!lightbox) return;
-    lightbox.classList.remove('open');
-    document.body.style.overflow = '';
+  const close = () => { if (lb) lb.classList.remove('open'); document.body.style.overflow = ''; };
+  const move = (dir) => {
+    const list = visibleTiles();
+    if (!list.length) return;
+    current = (current + dir + list.length) % list.length;
+    open(list[current]);
   };
 
-  const navigate = (dir) => {
-    const visible = getVisibleItems();
-    if (!visible.length) return;
-    activeIndex = (activeIndex + dir + visible.length) % visible.length;
-    openLightbox(visible[activeIndex]);
-  };
-
-  items.forEach((item) => {
-    item.addEventListener('click', () => openLightbox(item));
-  });
-
-  if (lbClose) lbClose.addEventListener('click', closeLightbox);
-  if (lbPrev) lbPrev.addEventListener('click', () => navigate(-1));
-  if (lbNext) lbNext.addEventListener('click', () => navigate(1));
-
-  if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-  }
-
+  tiles.forEach((t) => t.addEventListener('click', () => open(t)));
+  if (lbClose) lbClose.addEventListener('click', close);
+  if (lbPrev) lbPrev.addEventListener('click', () => move(-1));
+  if (lbNext) lbNext.addEventListener('click', () => move(1));
+  if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
   document.addEventListener('keydown', (e) => {
-    if (!lightbox || !lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') navigate(-1);
-    if (e.key === 'ArrowRight') navigate(1);
+    if (!lb || !lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') move(-1);
+    if (e.key === 'ArrowRight') move(1);
   });
 }
 
 /* --------------------------------------------------------------------------
-   8. Subtle Golden Bokeh Floating Particles (Hero Canvas)
+   I. Floating Diya-Dust Embers, Marigold/Jasmine Petals & Twinkling Stars
    -------------------------------------------------------------------------- */
-function initGoldenBokeh() {
-  const canvas = document.getElementById('bokehCanvas');
-  if (!canvas) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
+function initDiyaDustCanvas() {
+  const canvas = document.getElementById('diyaDustCanvas');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  let width = 0;
-  let height = 0;
-  const particles = [];
-  const count = window.innerWidth < 768 ? 20 : 38;
-
-  const resize = () => {
-    width = canvas.width = canvas.offsetWidth;
-    height = canvas.height = canvas.offsetHeight;
-  };
+  let w = 0, h = 0;
+  const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
-  for (let i = 0; i < count; i++) {
-    particles.push({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: 1.5 + Math.random() * 5.2,
-      vy: 0.14 + Math.random() * 0.32,
-      vx: (Math.random() - 0.5) * 0.18,
-      alpha: 0.12 + Math.random() * 0.38,
-      pulse: Math.random() * Math.PI * 2,
-      color: Math.random() > 0.25 ? '243, 211, 122' : '212, 175, 55',
-    });
-  }
-
-  let rafId = null;
-  const draw = () => {
-    ctx.clearRect(0, 0, width, height);
-    for (const p of particles) {
-      p.y -= p.vy;
-      p.x += p.vx;
-      p.pulse += 0.018;
-
-      if (p.y < -20) {
-        p.y = height + 20;
-        p.x = Math.random() * width;
-      }
-      if (p.x < -20) p.x = width + 20;
-      if (p.x > width + 20) p.x = -20;
-
-      const glowAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.pulse));
-      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.8);
-      grad.addColorStop(0, `rgba(${p.color}, ${glowAlpha})`);
-      grad.addColorStop(1, `rgba(${p.color}, 0)`);
-
-      ctx.beginPath();
-      ctx.fillStyle = grad;
-      ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    rafId = requestAnimationFrame(draw);
-  };
-
-  draw();
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    } else if (!document.hidden && !rafId) {
-      draw();
-    }
-  });
-}
-
-/* --------------------------------------------------------------------------
-   9. Full-Page Royal Ambient Canvas (Gold Embers + Drifting Bathukamma Petals)
-   -------------------------------------------------------------------------- */
-function initRoyalAmbientCanvas() {
-  const canvas = document.getElementById('royalAmbientCanvas');
-  if (!canvas) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  let width = 0;
-  let height = 0;
-
-  const resize = () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  };
-  resize();
-  window.addEventListener('resize', resize, { passive: true });
-
-  const isMobile = window.innerWidth < 768;
-  const emberCount = isMobile ? 22 : 46;
-  const petalCount = isMobile ? 8 : 16;
-
-  // Rising golden embers & sacred lamp sparks
-  const embers = Array.from({ length: emberCount }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
+  const mobile = window.innerWidth < 768;
+  const embers = Array.from({ length: mobile ? 24 : 52 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
     r: 1 + Math.random() * 2.8,
-    vy: 0.25 + Math.random() * 0.55,
-    swayAmp: 0.25 + Math.random() * 0.45,
+    vy: 0.22 + Math.random() * 0.52,
+    amp: 0.2 + Math.random() * 0.45,
     phase: Math.random() * Math.PI * 2,
-    alpha: 0.2 + Math.random() * 0.55,
-    hue: Math.random() > 0.3 ? '243, 211, 122' : '255, 196, 92',
+    alpha: 0.22 + Math.random() * 0.55,
+    rgb: Math.random() > 0.3 ? '242, 213, 139' : '255, 198, 92',
   }));
 
-  // Softly tumbling Bathukamma marigold, jasmine & crimson petals
-  const petalPalette = [
-    'rgba(243, 183, 66, 0.32)',  // Marigold gold
-    'rgba(255, 245, 220, 0.24)', // Jasmine ivory
-    'rgba(212, 175, 55, 0.28)',  // Antique gold
-    'rgba(186, 36, 72, 0.26)',   // Deep rose/celosia
-  ];
-  const petals = Array.from({ length: petalCount }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    size: 5 + Math.random() * 7.5,
-    vy: 0.35 + Math.random() * 0.55,
-    vx: 0.15 + Math.random() * 0.35,
+  const petalCols = ['rgba(242, 186, 72, 0.32)', 'rgba(255, 245, 224, 0.24)', 'rgba(200, 155, 60, 0.28)', 'rgba(155, 24, 48, 0.28)'];
+  const petals = Array.from({ length: mobile ? 8 : 16 }, () => ({
+    x: Math.random() * w, y: Math.random() * h,
+    size: 5 + Math.random() * 7,
+    vy: 0.32 + Math.random() * 0.48,
+    vx: 0.14 + Math.random() * 0.28,
     angle: Math.random() * Math.PI * 2,
-    spin: (Math.random() - 0.5) * 0.025,
-    wobble: Math.random() * Math.PI * 2,
-    color: petalPalette[Math.floor(Math.random() * petalPalette.length)],
+    spin: (Math.random() - 0.5) * 0.024,
+    wob: Math.random() * Math.PI * 2,
+    color: petalCols[Math.floor(Math.random() * petalCols.length)],
   }));
 
-  // Subtle falling gold star-sparkle streaks
-  const sparkles = Array.from({ length: isMobile ? 4 : 8 }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
+  const stars = Array.from({ length: mobile ? 5 : 10 }, () => ({
+    x: Math.random() * w, y: Math.random() * h,
     phase: Math.random() * Math.PI * 2,
-    speed: 0.02 + Math.random() * 0.03,
+    speed: 0.018 + Math.random() * 0.028,
     size: 4 + Math.random() * 6,
   }));
 
-  let rafId = null;
-  const drawStar = (cx, cy, size, alpha) => {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = '#FFF3C4';
+  const star = (x, y, s, a) => {
+    ctx.save(); ctx.translate(x, y); ctx.globalAlpha = a; ctx.fillStyle = '#FCF1CC';
     ctx.beginPath();
-    for (let i = 0; i < 4; i++) {
-      ctx.lineTo(0, -size);
-      ctx.lineTo(size * 0.24, -size * 0.24);
-      ctx.rotate(Math.PI / 2);
-    }
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
+    for (let i = 0; i < 4; i++) { ctx.lineTo(0, -s); ctx.lineTo(s * 0.22, -s * 0.22); ctx.rotate(Math.PI / 2); }
+    ctx.closePath(); ctx.fill(); ctx.restore();
   };
 
-  const render = () => {
-    ctx.clearRect(0, 0, width, height);
+  let raf = null;
+  const tick = () => {
+    ctx.clearRect(0, 0, w, h);
 
-    // Draw drifting marigold/jasmine petals
-    for (const pt of petals) {
-      pt.y += pt.vy;
-      pt.wobble += 0.015;
-      pt.x += pt.vx + Math.sin(pt.wobble) * 0.4;
-      pt.angle += pt.spin;
-
-      if (pt.y > height + 30) {
-        pt.y = -25;
-        pt.x = Math.random() * width;
-      }
-      if (pt.x > width + 30) pt.x = -25;
-
-      ctx.save();
-      ctx.translate(pt.x, pt.y);
-      ctx.rotate(pt.angle);
-      ctx.fillStyle = pt.color;
+    for (const p of petals) {
+      p.y += p.vy; p.wob += 0.014; p.x += p.vx + Math.sin(p.wob) * 0.38; p.angle += p.spin;
+      if (p.y > h + 28) { p.y = -24; p.x = Math.random() * w; }
+      if (p.x > w + 28) p.x = -24;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.fillStyle = p.color;
       ctx.beginPath();
-      ctx.moveTo(0, -pt.size);
-      ctx.bezierCurveTo(pt.size * 0.75, -pt.size * 0.6, pt.size * 0.65, pt.size * 0.6, 0, pt.size);
-      ctx.bezierCurveTo(-pt.size * 0.65, pt.size * 0.6, -pt.size * 0.75, -pt.size * 0.6, 0, -pt.size);
-      ctx.fill();
-      ctx.restore();
+      ctx.moveTo(0, -p.size);
+      ctx.bezierCurveTo(p.size * 0.72, -p.size * 0.55, p.size * 0.62, p.size * 0.55, 0, p.size);
+      ctx.bezierCurveTo(-p.size * 0.62, p.size * 0.55, -p.size * 0.72, -p.size * 0.55, 0, -p.size);
+      ctx.fill(); ctx.restore();
     }
 
-    // Draw rising golden embers
-    for (const em of embers) {
-      em.y -= em.vy;
-      em.phase += 0.02;
-      em.x += Math.sin(em.phase) * em.swayAmp;
-
-      if (em.y < -16) {
-        em.y = height + 16;
-        em.x = Math.random() * width;
-      }
-
-      const twinkle = em.alpha * (0.55 + 0.45 * Math.sin(em.phase * 1.4));
-      const grad = ctx.createRadialGradient(em.x, em.y, 0, em.x, em.y, em.r * 3.5);
-      grad.addColorStop(0, `rgba(${em.hue}, ${twinkle})`);
-      grad.addColorStop(0.5, `rgba(${em.hue}, ${twinkle * 0.4})`);
-      grad.addColorStop(1, `rgba(${em.hue}, 0)`);
-
-      ctx.beginPath();
-      ctx.fillStyle = grad;
-      ctx.arc(em.x, em.y, em.r * 3.5, 0, Math.PI * 2);
-      ctx.fill();
+    for (const e of embers) {
+      e.y -= e.vy; e.phase += 0.02; e.x += Math.sin(e.phase) * e.amp;
+      if (e.y < -14) { e.y = h + 14; e.x = Math.random() * w; }
+      const a = e.alpha * (0.5 + 0.5 * Math.sin(e.phase * 1.4));
+      const g = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, e.r * 3.6);
+      g.addColorStop(0, `rgba(${e.rgb}, ${a})`);
+      g.addColorStop(0.5, `rgba(${e.rgb}, ${a * 0.35})`);
+      g.addColorStop(1, `rgba(${e.rgb}, 0)`);
+      ctx.beginPath(); ctx.fillStyle = g; ctx.arc(e.x, e.y, e.r * 3.6, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Draw twinkling 4-point royal diamond stars
-    for (const sp of sparkles) {
-      sp.phase += sp.speed;
-      const a = Math.max(0, Math.sin(sp.phase)) * 0.65;
-      if (a > 0.02) {
-        drawStar(sp.x, sp.y, sp.size * (0.5 + a * 0.6), a);
-      } else if (Math.sin(sp.phase - sp.speed) >= 0 && Math.sin(sp.phase) < 0) {
-        sp.x = Math.random() * width;
-        sp.y = Math.random() * height;
-      }
+    for (const s of stars) {
+      s.phase += s.speed;
+      const a = Math.max(0, Math.sin(s.phase)) * 0.7;
+      if (a > 0.02) star(s.x, s.y, s.size * (0.5 + a * 0.55), a);
+      else if (Math.sin(s.phase - s.speed) >= 0 && Math.sin(s.phase) < 0) { s.x = Math.random() * w; s.y = Math.random() * h; }
     }
 
-    rafId = requestAnimationFrame(render);
+    raf = requestAnimationFrame(tick);
   };
-
-  render();
+  tick();
 
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
-    } else if (!document.hidden && !rafId) {
-      render();
-    }
+    if (document.hidden && raf) { cancelAnimationFrame(raf); raf = null; }
+    else if (!document.hidden && !raf) tick();
   });
 }
 
 /* --------------------------------------------------------------------------
-   10. Golden Scroll Progress Ribbon
+   J. Scroll Progress Ribbon & Soft Lantern Cursor Glow
    -------------------------------------------------------------------------- */
 function initScrollProgress() {
-  const bar = document.getElementById('royalScrollProgress');
+  const bar = document.getElementById('scrollProgress');
   if (!bar) return;
-
   const update = () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-    bar.style.width = `${pct}%`;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
   };
   window.addEventListener('scroll', update, { passive: true });
   update();
 }
 
-/* --------------------------------------------------------------------------
-   11. Subtle Interactive Golden Lantern Cursor Glow (Desktop Only)
-   -------------------------------------------------------------------------- */
-function initCursorGlow() {
-  const glow = document.getElementById('royalCursorGlow');
-  if (!glow) return;
-  if (window.matchMedia('(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
-
-  let tx = -500;
-  let ty = -500;
-  let cx = -500;
-  let cy = -500;
-  let started = false;
-
+function initCursorLantern() {
+  const el = document.getElementById('cursorLantern');
+  if (!el || window.matchMedia('(hover: none), (pointer: coarse), (prefers-reduced-motion: reduce)').matches) return;
+  let tx = -600, ty = -600, cx = -600, cy = -600, ready = false;
   document.addEventListener('mousemove', (e) => {
-    tx = e.clientX - 190;
-    ty = e.clientY - 190;
-    if (!started) {
-      cx = tx;
-      cy = ty;
-      glow.classList.add('active');
-      started = true;
-    }
+    tx = e.clientX - 210; ty = e.clientY - 210;
+    if (!ready) { cx = tx; cy = ty; el.classList.add('active'); ready = true; }
   }, { passive: true });
-
-  document.addEventListener('mouseleave', () => {
-    glow.classList.remove('active');
-  });
-
-  const step = () => {
-    cx += (tx - cx) * 0.08;
-    cy += (ty - cy) * 0.08;
-    glow.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-    requestAnimationFrame(step);
+  document.addEventListener('mouseleave', () => el.classList.remove('active'));
+  const loop = () => {
+    cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+    el.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+    requestAnimationFrame(loop);
   };
-  requestAnimationFrame(step);
+  requestAnimationFrame(loop);
 }

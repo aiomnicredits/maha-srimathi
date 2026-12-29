@@ -4,171 +4,204 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mahaa Srimathi Telangana | Our Telangana, Our Culture</title>
-  <meta name="description" content="Mahaa Srimathi Telangana — Our Telangana, Our Culture. A prestigious traditional beauty, talent, and cultural pageant celebrating Telangana's silk heritage, grace, and inspiring women across 7 districts. Grand Finale in Hyderabad." />
+  <meta name="description" content="Mahaa Srimathi Telangana — Our Telangana, Our Culture. The most prestigious traditional beauty, talent, and cultural pageant celebrating Telangana's royal Kakatiya & Nizam silk heritage, Bathukamma grace, and inspiring women." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <!-- Full-Page Royal Ambient Background Layers (Scroll Progress, Silk Aura, Floating Petals & Gold Embers) -->
-  <div class="royal-scroll-progress" id="royalScrollProgress" aria-hidden="true"></div>
-  <div class="royal-aurora-bg" aria-hidden="true">
-    <span class="aurora-orb orb-1"></span>
-    <span class="aurora-orb orb-2"></span>
-    <span class="aurora-orb orb-3"></span>
-    <span class="aurora-orb orb-4"></span>
+<body class="curtain-lock">
+  <!-- Ambient Palace Lighting & Living Diya-Dust Canvas -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="palace-aurora" aria-hidden="true">
+    <span class="glow-pool amber"></span>
+    <span class="glow-pool teal"></span>
+    <span class="glow-pool crimson"></span>
   </div>
-  <canvas id="royalAmbientCanvas" aria-hidden="true"></canvas>
-  <div class="royal-cursor-glow" id="royalCursorGlow" aria-hidden="true"></div>
+  <canvas id="diyaDustCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-lantern" id="cursorLantern" aria-hidden="true"></div>
 
-  <!-- Shared Inline SVG Symbol Definitions (Crowns, Motifs, Icons) -->
+  <!-- Shared Inline SVG Symbol Library (Positioned off-flow so url(#templeGold) resolves in all browsers) -->
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
     <defs>
-      <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#FBF0C0" />
-        <stop offset="35%" stop-color="#F3D37A" />
-        <stop offset="65%" stop-color="#D4AF37" />
-        <stop offset="100%" stop-color="#B8860B" />
+      <linearGradient id="templeGold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FCF1CC" />
+        <stop offset="32%" stop-color="#F2D58B" />
+        <stop offset="68%" stop-color="#C89B3C" />
+        <stop offset="100%" stop-color="#8C6218" />
       </linearGradient>
     </defs>
 
-    <!-- Royal Traditional Crown -->
-    <symbol id="icon-crown" viewBox="0 0 64 44">
-      <path d="M6 34 L4 14 L18 24 L26 10 L32 4 L38 10 L46 24 L60 14 L58 34 Z" fill="url(#goldGrad)" stroke="#7A5804" stroke-width="1.2" stroke-linejoin="round" />
-      <rect x="8" y="34" width="48" height="6" rx="2" fill="url(#goldGrad)" stroke="#7A5804" stroke-width="1" />
-      <circle cx="32" cy="18" r="3.4" fill="#9E0B2D" stroke="#FBF0C0" stroke-width="0.9" />
-      <circle cx="19" cy="28" r="2.2" fill="#0F6B49" stroke="#FBF0C0" stroke-width="0.7" />
-      <circle cx="45" cy="28" r="2.2" fill="#0F6B49" stroke="#FBF0C0" stroke-width="0.7" />
-      <circle cx="32" cy="3" r="2.2" fill="#FBF0C0" />
-      <circle cx="4" cy="13" r="2" fill="#F3D37A" />
-      <circle cx="60" cy="13" r="2" fill="#F3D37A" />
-      <circle cx="24" cy="37" r="1.2" fill="#9E0B2D" />
-      <circle cx="32" cy="37" r="1.4" fill="#0F6B49" />
-      <circle cx="40" cy="37" r="1.2" fill="#9E0B2D" />
+    <!-- Royal Temple Crown -->
+    <symbol id="s-crown" viewBox="0 0 64 44">
+      <path d="M6 34 L4 14 L18 24 L26 10 L32 4 L38 10 L46 24 L60 14 L58 34 Z" fill="url(#templeGold)" stroke="#4D3306" stroke-width="1.2" stroke-linejoin="round" />
+      <rect x="8" y="34" width="48" height="6" rx="2" fill="url(#templeGold)" stroke="#4D3306" stroke-width="1" />
+      <circle cx="32" cy="18" r="3.4" fill="#7A0F1D" stroke="#FCF1CC" stroke-width="0.9" />
+      <circle cx="19" cy="28" r="2.2" fill="#0B4A48" stroke="#FCF1CC" stroke-width="0.7" />
+      <circle cx="45" cy="28" r="2.2" fill="#0B4A48" stroke="#FCF1CC" stroke-width="0.7" />
+      <circle cx="32" cy="3" r="2.2" fill="#FCF1CC" />
+      <circle cx="4" cy="13" r="2" fill="#F2D58B" />
+      <circle cx="60" cy="13" r="2" fill="#F2D58B" />
     </symbol>
 
-    <!-- Bathukamma / Lotus Divider Emblem -->
-    <symbol id="icon-lotus" viewBox="0 0 40 28">
-      <path d="M20 3 C23 9 25 14 20 22 C15 14 17 9 20 3 Z" fill="currentColor" />
-      <path d="M20 22 C13 18 9 13 10 7 C15 10 18 15 20 22 Z" fill="currentColor" opacity="0.86" />
-      <path d="M20 22 C27 18 31 13 30 7 C25 10 22 15 20 22 Z" fill="currentColor" opacity="0.86" />
-      <path d="M20 22 C10 22 4 19 2 14 C8 14 14 17 20 22 Z" fill="currentColor" opacity="0.7" />
-      <path d="M20 22 C30 22 36 19 38 14 C32 14 26 17 20 22 Z" fill="currentColor" opacity="0.7" />
-      <circle cx="20" cy="24" r="2" fill="#FBF0C0" />
+    <!-- Bathukamma Lotus Ornament -->
+    <symbol id="s-lotus" viewBox="0 0 48 30">
+      <path d="M24 3 C28 10 30 16 24 24 C18 16 20 10 24 3 Z" fill="currentColor" />
+      <path d="M24 24 C16 20 11 14 12 7 C18 10 22 16 24 24 Z" fill="currentColor" opacity="0.88" />
+      <path d="M24 24 C32 20 37 14 36 7 C30 10 26 16 24 24 Z" fill="currentColor" opacity="0.88" />
+      <path d="M24 24 C12 24 5 20 2 14 C10 14 17 18 24 24 Z" fill="currentColor" opacity="0.68" />
+      <path d="M24 24 C36 24 43 20 46 14 C38 14 31 18 24 24 Z" fill="currentColor" opacity="0.68" />
+      <circle cx="24" cy="26" r="2.1" fill="#FCF1CC" />
+    </symbol>
+
+    <!-- Flanking Filigree Scroll -->
+    <symbol id="s-flank" viewBox="0 0 80 30">
+      <path d="M4 15 H48" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M46 15 C52 5 64 5 68 15 C64 25 52 25 46 15 Z" fill="none" stroke="currentColor" stroke-width="1.3" />
+      <circle cx="57" cy="15" r="2.8" fill="currentColor" />
+      <circle cx="74" cy="15" r="2.2" fill="currentColor" />
+      <path d="M26 15 Q34 6 42 15 Q34 24 26 15 Z" fill="none" stroke="currentColor" stroke-width="1" opacity="0.7" />
     </symbol>
 
     <!-- Charminar Silhouette -->
-    <symbol id="icon-charminar" viewBox="0 0 120 110">
-      <g fill="url(#goldGrad)">
-        <!-- Minarets Left & Right Outer -->
+    <symbol id="s-charminar" viewBox="0 0 120 110">
+      <g fill="url(#templeGold)">
         <rect x="14" y="28" width="12" height="72" rx="1" />
         <path d="M12 28 Q20 12 28 28 Z" />
         <circle cx="20" cy="11" r="2.2" />
         <rect x="11" y="42" width="18" height="3" />
         <rect x="11" y="64" width="18" height="3" />
-
         <rect x="94" y="28" width="12" height="72" rx="1" />
         <path d="M92 28 Q100 12 108 28 Z" />
         <circle cx="100" cy="11" r="2.2" />
         <rect x="91" y="42" width="18" height="3" />
         <rect x="91" y="64" width="18" height="3" />
-
-        <!-- Inner Back Minarets -->
-        <rect x="34" y="34" width="7" height="18" opacity="0.75" />
-        <path d="M33 34 Q37.5 24 42 34 Z" opacity="0.75" />
-        <rect x="79" y="34" width="7" height="18" opacity="0.75" />
-        <path d="M78 34 Q82.5 24 87 34 Z" opacity="0.75" />
-
-        <!-- Main Structure with Grand Arch cutout -->
+        <rect x="34" y="34" width="7" height="18" opacity="0.76" />
+        <path d="M33 34 Q37.5 24 42 34 Z" opacity="0.76" />
+        <rect x="79" y="34" width="7" height="18" opacity="0.76" />
+        <path d="M78 34 Q82.5 24 87 34 Z" opacity="0.76" />
         <path d="M26 52 H94 V100 H74 V76 C74 63 46 63 46 76 V100 H26 Z" />
-        <!-- Upper Arcade Band -->
         <rect x="26" y="46" width="68" height="4" />
-        <rect x="30" y="39" width="60" height="2" opacity="0.8" />
-        <!-- Base -->
+        <rect x="30" y="39" width="60" height="2" opacity="0.82" />
         <rect x="8" y="100" width="104" height="5" rx="1" />
       </g>
     </symbol>
 
-    <!-- Brass Diya -->
-    <symbol id="icon-diya" viewBox="0 0 36 36">
-      <path d="M18 4 C22 10 22 15 18 19 C14 15 14 10 18 4 Z" fill="#FBF0C0" />
-      <path d="M18 8 C20 12 20 15 18 17 C16 15 16 12 18 8 Z" fill="#F3A712" />
-      <path d="M4 20 H32 C31 28 25 31 18 31 C11 31 5 28 4 20 Z" fill="url(#goldGrad)" stroke="#7A5804" stroke-width="0.9" />
-      <ellipse cx="18" cy="20" rx="14" ry="2.2" fill="#F3D37A" />
-      <rect x="13" y="31" width="10" height="2.5" rx="1" fill="#D4AF37" />
+    <!-- Kakatiya Kala Thoranam Line-Art -->
+    <symbol id="s-thoranam" viewBox="0 0 600 130">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M40 124 V52 M80 124 V52 M520 124 V52 M560 124 V52" />
+        <path d="M26 52 H574" />
+        <path d="M60 52 C140 8 460 8 540 52" />
+        <path d="M100 52 C180 22 420 22 500 52" />
+        <path d="M260 22 L300 4 L340 22" />
+        <circle cx="300" cy="36" r="10" />
+        <path d="M16 124 H584" />
+      </g>
     </symbol>
 
-    <!-- Phone Icon -->
-    <symbol id="icon-phone" viewBox="0 0 24 24">
+    <!-- Geometric Lotus Mandala -->
+    <symbol id="s-mandala" viewBox="0 0 400 400">
+      <g fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="200" cy="200" r="190" stroke-dasharray="6 8" />
+        <circle cx="200" cy="200" r="158" />
+        <circle cx="200" cy="200" r="118" />
+        <circle cx="200" cy="200" r="64" />
+        <ellipse cx="200" cy="200" rx="154" ry="44" />
+        <ellipse cx="200" cy="200" rx="154" ry="44" transform="rotate(30 200 200)" />
+        <ellipse cx="200" cy="200" rx="154" ry="44" transform="rotate(60 200 200)" />
+        <ellipse cx="200" cy="200" rx="154" ry="44" transform="rotate(90 200 200)" />
+        <ellipse cx="200" cy="200" rx="154" ry="44" transform="rotate(120 200 200)" />
+        <ellipse cx="200" cy="200" rx="154" ry="44" transform="rotate(150 200 200)" />
+      </g>
+    </symbol>
+
+    <!-- Sacred Brass Diya -->
+    <symbol id="s-diya" viewBox="0 0 36 36">
+      <path d="M18 4 C22 10 22 15 18 19 C14 15 14 10 18 4 Z" fill="#FCF1CC" />
+      <path d="M18 8 C20 12 20 15 18 17 C16 15 16 12 18 8 Z" fill="#F29E1D" />
+      <path d="M4 20 H32 C31 28 25 31 18 31 C11 31 5 28 4 20 Z" fill="url(#templeGold)" stroke="#4D3306" stroke-width="0.9" />
+      <ellipse cx="18" cy="20" rx="14" ry="2.2" fill="#F2D58B" />
+      <rect x="13" y="31" width="10" height="2.5" rx="1" fill="#C89B3C" />
+    </symbol>
+
+    <!-- Phone & WhatsApp -->
+    <symbol id="s-phone" viewBox="0 0 24 24">
       <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" />
     </symbol>
-
-    <!-- WhatsApp Icon -->
-    <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+    <symbol id="s-wa" viewBox="0 0 24 24">
       <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.94 11.94 0 005.84 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.41zM12.07 21.84h-.01a9.9 9.9 0 01-5.04-1.38l-.36-.21-3.69.97.99-3.6-.24-.37a9.87 9.87 0 01-1.52-5.28c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.9 7c0 5.46-4.44 9.87-9.92 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z" />
     </symbol>
   </svg>
 
   <!-- ========================================================================
-       A. HEADER / NAVIGATION BAR
+       A. OPENING ROYAL CURTAIN / PRELOADER (2 SECONDS)
        ======================================================================== -->
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a href="#home" class="brand-logo" aria-label="Mahaa Srimathi Telangana Home">
-        <span class="brand-crest">
-          <svg viewBox="0 0 64 44" aria-hidden="true"><use href="#icon-crown"></use></svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-title gold-text">Mahaa Srimathi</span>
-          <span class="brand-sub">Telangana</span>
-        </span>
-      </a>
-
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-links">
-          <li><a href="#home" class="active">Home</a></li>
-          <li><a href="#about">About &amp; Culture</a></li>
-          <li><a href="#auditions">Auditions</a></li>
-          <li><a href="#journey">Journey</a></li>
-          <li><a href="#highlights">Highlights</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <a href="tel:9966504449" class="btn-call" title="Call 9966504449">
-          <svg width="15" height="15" aria-hidden="true"><use href="#icon-phone"></use></svg>
-          <span class="call-num">9966504449</span>
-        </a>
-        <a href="#register" class="btn btn-gold btn-sm btn-pulse">Register Now</a>
-      </div>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileNav">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
+  <div class="royal-curtain" id="royalCurtain" role="dialog" aria-label="Welcome to Mahaa Srimathi Telangana">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-emblem">
+      <svg class="curtain-crown" viewBox="0 0 64 44" aria-hidden="true"><use href="#s-crown"></use></svg>
+      <div class="curtain-monogram">MST</div>
+      <div class="curtain-tagline">Our Telangana, Our Culture</div>
     </div>
+  </div>
+
+  <!-- ========================================================================
+       B. FLOATING ORNATE NAVIGATION BAR
+       ======================================================================== -->
+  <header class="floating-nav" id="floatingNav">
+    <a href="#home" class="brand" aria-label="Mahaa Srimathi Telangana">
+      <span class="brand-medallion">
+        <svg viewBox="0 0 64 44" aria-hidden="true"><use href="#s-crown"></use></svg>
+      </span>
+      <span class="brand-name">
+        <strong class="gold-metallic">Mahaa Srimathi</strong>
+        <span>Telangana</span>
+      </span>
+    </a>
+
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-menu">
+        <li><a href="#heritage" class="active">Heritage</a></li>
+        <li><a href="#auditions">Auditions</a></li>
+        <li><a href="#journey">Royal Journey</a></li>
+        <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#register">Register</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="tel:9966504449" class="nav-call-btn" aria-label="Call 9966504449" title="Call 9966504449">
+        <svg width="17" height="17" aria-hidden="true"><use href="#s-phone"></use></svg>
+      </a>
+      <a href="#register" class="btn btn-gold btn-sm btn-glow-pulse">Apply Now</a>
+    </div>
+
+    <button class="mobile-burger" id="mobileBurger" aria-label="Open Navigation Menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
   </header>
 
   <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About &amp; Culture</a></li>
+      <li><a href="#heritage">Heritage</a></li>
       <li><a href="#auditions">Auditions</a></li>
-      <li><a href="#journey">Journey</a></li>
+      <li><a href="#journey">Royal Journey</a></li>
       <li><a href="#highlights">Highlights</a></li>
       <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#register">Register</a></li>
     </ul>
-    <div class="mobile-nav-actions">
-      <a href="#register" class="btn btn-gold">Register Now</a>
-      <a href="tel:9966504449" class="btn btn-emerald">
-        <svg width="16" height="16" aria-hidden="true"><use href="#icon-phone"></use></svg>
+    <div class="mobile-drawer-btns">
+      <a href="#register" class="btn btn-gold">Apply Now</a>
+      <a href="tel:9966504449" class="btn btn-teal">
+        <svg width="15" height="15" aria-hidden="true"><use href="#s-phone"></use></svg>
         Call 9966504449
       </a>
     </div>
@@ -176,216 +209,214 @@
 
   <main>
     <!-- ======================================================================
-         B. HERO SECTION (FULL-SCREEN, GRAND & REGAL)
+         C. CINEMATIC FULL-VIEWPORT HERO
          ====================================================================== -->
     <section class="hero" id="home">
-      <canvas id="bokehCanvas" aria-hidden="true"></canvas>
+      <div class="hero-backdrop" aria-hidden="true">
+        <img class="hero-backdrop-img" src="assets/finale-charminar-stage.jpg" alt="" />
+      </div>
 
-      <!-- Subtle decorative mandala motif -->
-      <svg class="hero-mandala" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-        <circle cx="200" cy="200" r="185" stroke="#D4AF37" stroke-width="1" stroke-dasharray="6 8" />
-        <circle cx="200" cy="200" r="150" stroke="#F3D37A" stroke-width="1.2" />
-        <circle cx="200" cy="200" r="112" stroke="#D4AF37" stroke-width="1" />
-        <g stroke="#F3D37A" stroke-width="1">
-          <ellipse cx="200" cy="200" rx="145" ry="42" />
-          <ellipse cx="200" cy="200" rx="145" ry="42" transform="rotate(30 200 200)" />
-          <ellipse cx="200" cy="200" rx="145" ry="42" transform="rotate(60 200 200)" />
-          <ellipse cx="200" cy="200" rx="145" ry="42" transform="rotate(90 200 200)" />
-          <ellipse cx="200" cy="200" rx="145" ry="42" transform="rotate(120 200 200)" />
-          <ellipse cx="200" cy="200" rx="145" ry="42" transform="rotate(150 200 200)" />
-        </g>
+      <!-- Subtle architectural mandala watermark -->
+      <svg class="section-watermark wm-mandala-r" viewBox="0 0 400 400" aria-hidden="true">
+        <use href="#s-mandala"></use>
       </svg>
 
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="hero-title-wrap">
-            <div class="hero-crown-top">
-              <svg viewBox="0 0 64 44" aria-hidden="true"><use href="#icon-crown"></use></svg>
-              <span class="season-tag">Our Telangana &bull; Our Culture</span>
+      <div class="container">
+        <!-- Dominant Centerpiece Heritage Headline -->
+        <div class="hero-top-banner">
+          <div class="heritage-headline-row">
+            <svg class="heritage-flank" viewBox="0 0 80 30" aria-hidden="true"><use href="#s-flank"></use></svg>
+            <h2 class="hero-mega-tagline gold-sweep">Our Telangana, Our Culture</h2>
+            <svg class="heritage-flank" viewBox="0 0 80 30" style="transform:scaleX(-1)" aria-hidden="true"><use href="#s-flank"></use></svg>
+          </div>
+          <div class="hero-mega-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-crown-badge">
+              <svg viewBox="0 0 64 44" aria-hidden="true"><use href="#s-crown"></use></svg>
+              <span>Royal Kakatiya &amp; Nizam Heritage</span>
             </div>
-            <h1 class="hero-title">
-              <span class="mahaa gold-shimmer-text">MAHAA</span>
-              <span class="srimathi gold-shimmer-text"><span class="ornate-s">S</span>rimathi</span>
-              <span class="telangana">TELANGANA</span>
+
+            <h1 class="hero-title-stack">
+              <span class="stack-mahaa gold-metallic">MAHAA</span>
+              <span class="stack-srimathi gold-sweep">Srimathi</span>
+              <span class="stack-telangana">TELANGANA</span>
             </h1>
-          </div>
 
-          <div class="hero-pillars" aria-label="Core Values">
-            <span>BEAUTY</span>
-            <span class="sep">|</span>
-            <span>TALENT</span>
-            <span class="sep">|</span>
-            <span>CONFIDENCE</span>
-            <span class="sep">|</span>
-            <span>EMPOWERMENT</span>
-          </div>
-
-          <p class="hero-tagline">
-            &ldquo;A Grand Search for Telangana’s Most Inspiring Women — Be the Next Mrs. Telangana&rdquo;
-          </p>
-
-          <div class="hero-ctas">
-            <a href="#register" class="btn btn-gold btn-pulse">
-              REGISTRATIONS OPEN &mdash; Apply Now
-            </a>
-            <a href="#auditions" class="btn btn-outline">
-              Explore District Auditions
-            </a>
-          </div>
-
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <strong class="gold-text">7 Districts</strong>
-              <span>Auditions Statewide</span>
+            <div class="hero-values" aria-label="Core Values">
+              <span>BEAUTY</span><span class="dot">&bull;</span>
+              <span>TALENT</span><span class="dot">&bull;</span>
+              <span>CONFIDENCE</span><span class="dot">&bull;</span>
+              <span>EMPOWERMENT</span>
             </div>
-            <div class="hero-stat">
-              <strong class="gold-text">3 Stages</strong>
-              <span>Road to the Crown</span>
+
+            <p class="hero-quote">
+              &ldquo;A Grand Search for Telangana’s Most Inspiring Women — Be the Next Mrs. Telangana&rdquo;
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#register" class="btn btn-gold btn-glow-pulse">Register for Auditions</a>
+              <a href="#auditions" class="btn btn-temple">Explore District Auditions</a>
             </div>
-            <div class="hero-stat">
-              <strong class="gold-text">100% Heritage</strong>
-              <span>Traditional Silk &amp; Grace</span>
+
+            <div class="hero-metrics">
+              <div class="metric-item">
+                <strong class="gold-metallic">7 Districts</strong>
+                <span>Royal Invitation Doors</span>
+              </div>
+              <div class="metric-item">
+                <strong class="gold-metallic">3 Stages</strong>
+                <span>Palace Grand Finale</span>
+              </div>
+              <div class="metric-item">
+                <strong class="gold-metallic">100% Silk</strong>
+                <span>Authentic Heritage</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-arch-wrap">
+            <div class="palace-arch-outer" id="heroArchShowcase" aria-label="Royal Traditional Telangana Portraits">
+              <div class="palace-arch-inner">
+                <img
+                  src="assets/hero-queen.jpg"
+                  alt="Regal Telangana woman in deep emerald-green Kanjeevaram silk saree with gold temple jewelry, jasmine gajra, and royal golden crown"
+                  class="arch-slide active"
+                  data-label="Emerald Kanjeevaram &amp; Crown"
+                />
+                <img
+                  src="assets/traditional-pochampally-queen.jpg"
+                  alt="Graceful Telangana woman in peacock-emerald and golden Pochampally Ikat silk saree with antique gold crown, brass vilakku lamp, and Bathukamma"
+                  class="arch-slide"
+                  data-label="Pochampally Silk &amp; Bathukamma"
+                />
+                <img
+                  src="assets/traditional-diya-queen.jpg"
+                  alt="Radiant Telangana woman in deep maroon and antique gold Gadwal silk saree holding a glowing brass deepam"
+                  class="arch-slide"
+                  data-label="Maroon Gadwal &amp; Deepam"
+                />
+              </div>
+
+              <div class="arch-float-badge">
+                <svg viewBox="0 0 36 36" aria-hidden="true"><use href="#s-diya"></use></svg>
+                <div>
+                  <strong>Grand Finale</strong>
+                  <span>Hyderabad Palace Stage</span>
+                </div>
+              </div>
+
+              <div class="arch-caption-pill" id="archCaptionPill">
+                Emerald Kanjeevaram &amp; Crown
+              </div>
+            </div>
+
+            <div class="arch-dots" role="tablist" aria-label="Select Royal Portrait">
+              <button type="button" class="arch-dot active" data-slide="0" aria-label="Portrait 1"></button>
+              <button type="button" class="arch-dot" data-slide="1" aria-label="Portrait 2"></button>
+              <button type="button" class="arch-dot" data-slide="2" aria-label="Portrait 3"></button>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="hero-visual">
-          <div class="royal-arch-frame" id="heroShowcase" aria-label="Traditional Telangana Royal Portraits">
-            <div class="royal-arch-inner">
+      <!-- Luxury Gold Bottom Hero Ticker -->
+      <div class="hero-ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>WARANGAL</span>
+          <span>KHAMMAM</span>
+          <span>KARIMNAGAR</span>
+          <span>ADILABAD</span>
+          <span>RANGA REDDY</span>
+          <span>MAHABUBNAGAR</span>
+          <span>HYDERABAD</span>
+          <span>GRAND FINALE AT HYDERABAD</span>
+          <span>WARANGAL</span>
+          <span>KHAMMAM</span>
+          <span>KARIMNAGAR</span>
+          <span>ADILABAD</span>
+          <span>RANGA REDDY</span>
+          <span>MAHABUBNAGAR</span>
+          <span>HYDERABAD</span>
+          <span>GRAND FINALE AT HYDERABAD</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         D. EDITORIAL "HERITAGE & CULTURAL VISION" + INTERACTIVE 3 PILLARS TABS
+         ====================================================================== -->
+    <section class="section section-surface" id="heritage">
+      <svg class="section-watermark wm-thoranam" viewBox="0 0 600 130" aria-hidden="true">
+        <use href="#s-thoranam"></use>
+      </svg>
+
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="kicker">Heritage &amp; Cultural Vision</div>
+          <h2 class="section-title gold-metallic">A Living Tribute to Telangana’s Royal Grace</h2>
+          <p class="section-lead">
+            Not a modern runway spectacle — a candle-lit royal celebration of handloom silk sarees, heirloom temple jewelry, Bathukamma warmth, and dignified womanhood.
+          </p>
+          <div class="palace-divider" aria-hidden="true">
+            <svg viewBox="0 0 48 30"><use href="#s-lotus"></use></svg>
+          </div>
+        </div>
+
+        <div class="heritage-layout">
+          <!-- Asymmetric Overlapping Magazine Collage -->
+          <div class="heritage-collage reveal">
+            <span class="heritage-vertical-label">Our Telangana &bull; Our Culture</span>
+            <div class="collage-main">
               <img
-                src="assets/hero-queen.jpg"
-                alt="Traditional Telangana woman draped in a deep emerald-green Kanjeevaram silk saree with gold temple jewelry, jasmine gajra, and a royal golden crown"
-                width="900"
-                height="1200"
-                class="hero-slide active"
-                data-caption="Emerald Silk &amp; Royal Crown"
-              />
-              <img
+                id="pillarMainImg"
                 src="assets/traditional-pochampally-queen.jpg"
-                alt="Traditional Telangana woman in peacock-emerald and golden Pochampally Ikat silk saree with antique gold crown, brass vilakku lamp, and Bathukamma floral arrangement"
-                width="900"
-                height="1200"
-                class="hero-slide"
-                data-caption="Pochampally Silk &amp; Bathukamma"
-              />
-              <img
-                src="assets/traditional-diya-queen.jpg"
-                alt="Graceful Telangana woman in deep maroon and antique gold Gadwal silk saree with Lakshmi temple haram and jasmine gajra holding a lit brass deepam"
-                width="900"
-                height="1200"
-                class="hero-slide"
-                data-caption="Maroon Gadwal &amp; Sacred Deepam"
+                alt="Telangana woman dressed in authentic Pochampally Ikat silk saree with antique gold temple jewelry beside a glowing brass vilakku lamp"
+                loading="lazy"
               />
             </div>
-
-            <div class="hero-slide-dots" role="tablist" aria-label="Select Royal Portrait">
-              <button type="button" class="hero-dot active" data-slide="0" aria-label="Portrait 1: Emerald Silk and Crown"></button>
-              <button type="button" class="hero-dot" data-slide="1" aria-label="Portrait 2: Pochampally Silk and Bathukamma"></button>
-              <button type="button" class="hero-dot" data-slide="2" aria-label="Portrait 3: Maroon Gadwal and Deepam"></button>
-            </div>
-
-            <div class="hero-badge-card">
-              <svg viewBox="0 0 36 36" aria-hidden="true"><use href="#icon-diya"></use></svg>
-              <div>
-                <strong>Grand Finale</strong>
-                <span>Hyderabad &bull; Royal Stage</span>
-              </div>
-            </div>
-
-            <div class="hero-caption-chip" id="heroCaptionChip">
-              Emerald Silk &amp; Royal Crown
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Heritage Gold Marquee Ribbon -->
-    <div class="heritage-ribbon" aria-hidden="true">
-      <div class="ribbon-track">
-        <span>Our Telangana, Our Culture</span>
-        <span>Pochampally &amp; Gadwal Silk Heritage</span>
-        <span>Bathukamma Floral Grace</span>
-        <span>7 District Auditions</span>
-        <span>Grand Finale &bull; Hyderabad</span>
-        <span>Royal Crowns &amp; Traditional Titles</span>
-        <span>Our Telangana, Our Culture</span>
-        <span>Pochampally &amp; Gadwal Silk Heritage</span>
-        <span>Bathukamma Floral Grace</span>
-        <span>7 District Auditions</span>
-        <span>Grand Finale &bull; Hyderabad</span>
-        <span>Royal Crowns &amp; Traditional Titles</span>
-      </div>
-    </div>
-
-    <!-- ======================================================================
-         C. ABOUT & CULTURAL VISION ("OUR TELANGANA, OUR CULTURE")
-         ====================================================================== -->
-    <section class="section" id="about">
-      <div class="section-mandala mandala-left" aria-hidden="true"></div>
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="eyebrow"><span class="dot"></span> Our Heritage &amp; Vision <span class="dot"></span></div>
-          <h2 class="section-title gold-text">Our Telangana, Our Culture</h2>
-          <p class="section-subtitle">
-            Not a western fashion show — a sacred, dignified celebration of Telangana’s timeless roots, silk weaves, family values, and radiant womanhood.
-          </p>
-          <div class="gold-divider" aria-hidden="true">
-            <svg viewBox="0 0 40 28"><use href="#icon-lotus"></use></svg>
-          </div>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-media reveal">
-            <div class="about-img-card about-img-main">
+            <div class="collage-overlap">
               <img
+                id="pillarOverlapImg"
                 src="assets/culture-bathukamma.jpg"
-                alt="Graceful Telangana women celebrating Bathukamma festival in maroon Gadwal and emerald Pochampally silk sarees with gold temple jewelry and brass diyas"
+                alt="Telangana women celebrating Bathukamma beside a traditional conical marigold and lotus floral stack"
                 loading="lazy"
               />
-              <div class="about-img-caption">Bathukamma &amp; Silk Heritage</div>
             </div>
-            <div class="about-img-card about-img-side">
-              <img
-                src="assets/dance-1.jpg"
-                alt="South Indian classical dancer in rich crimson and antique gold silk attire adorned with temple jewelry and jasmine gajra"
-                loading="lazy"
-              />
-              <div class="about-img-caption">Classical Grace</div>
+            <div class="collage-tag">
+              <strong>100%</strong>
+              <span>Traditional</span>
             </div>
           </div>
 
-          <div class="about-copy reveal reveal-delay-2">
-            <span class="emerald-badge" style="margin-bottom:16px;">Authentic Telangana Tradition</span>
-            <p class="about-lead">
-              <strong class="gold-text">Mahaa Srimathi Telangana</strong> was envisioned to honour the extraordinary women who carry the soul of Telangana — in their poise, their wisdom, their artistry, and their pride in tradition.
-            </p>
-            <p class="about-text">
-              Unlike modern western-style beauty contests, this prestigious stage celebrates <strong>100% authentic South Indian and Telangana culture</strong>. Every participant graces the stage in rich handloom silk sarees — Pochampally, Gadwal, and Kanjeevaram — illuminated by heirloom gold temple jewelry, fresh white jasmine (<em>gajra</em>), auspicious bindis, and glass bangles.
-            </p>
-            <p class="about-text">
-              From the sacred floral harmony of Bathukamma to the glowing brass diyas of our festive homes, from classical dance rhythms to heartfelt eloquence, we crown women who embody beauty rooted in culture and strength inspired by family values.
-            </p>
-
-            <blockquote class="about-promise">
-              &ldquo;When a woman walks in her mother’s silk saree carrying the warmth of Telangana’s heritage, she does not merely wear a crown — she wears the pride of an entire state.&rdquo;
+          <!-- Editorial Copy + Interactive 3 Pillars Tabs -->
+          <div class="heritage-content reveal d2">
+            <span class="ceremonial-pill">Mahaa Srimathi Telangana</span>
+            <blockquote class="editorial-quote">
+              &ldquo;When a woman graces the palace stage draped in Telangana’s handloom silk and heirloom gold, she does not wear a crown — she embodies a centuries-old culture.&rdquo;
             </blockquote>
+            <p style="font-size:0.96rem; opacity:0.92;">
+              Rooted in the artistry of the Kakatiyas and the splendour of Hyderabad’s royal courts, <strong>Mahaa Srimathi Telangana</strong> honours women whose strength glows through family values, classical grace, and fearless confidence.
+            </p>
 
-            <div class="pillars-row">
-              <div class="pillar-mini">
-                <svg viewBox="0 0 40 28" aria-hidden="true"><use href="#icon-lotus"></use></svg>
-                <strong>Cultural Roots</strong>
-                <span>Silk, Bathukamma &amp; Heritage</span>
-              </div>
-              <div class="pillar-mini">
-                <svg viewBox="0 0 36 36" aria-hidden="true"><use href="#icon-diya"></use></svg>
-                <strong>Family Values</strong>
-                <span>Grace, Dignity &amp; Warmth</span>
-              </div>
-              <div class="pillar-mini">
-                <svg viewBox="0 0 64 44" aria-hidden="true"><use href="#icon-crown"></use></svg>
-                <strong>Empowerment</strong>
-                <span>Voice, Talent &amp; Leadership</span>
+            <div class="pillar-tabs" role="tablist" aria-label="Three Pillars of Heritage">
+              <button type="button" class="pillar-tab active" data-pillar="handloom" role="tab" aria-selected="true">Handloom Grace</button>
+              <button type="button" class="pillar-tab" data-pillar="talent" role="tab" aria-selected="false">Classical Talent</button>
+              <button type="button" class="pillar-tab" data-pillar="empowerment" role="tab" aria-selected="false">Women Empowerment</button>
+            </div>
+
+            <div class="pillar-panel" id="pillarPanel" role="tabpanel">
+              <h3 id="pillarTitle">Handloom Silk &amp; Temple Gold</h3>
+              <p id="pillarText">
+                Every contestant celebrates Telangana’s living loom traditions — Pochampally Ikat, Gadwal, Narayanpet, and Kanjeevaram silk sarees — paired with Kemp temple harams, vaddanams, fragrant jasmine gajras, and auspicious kumkum bindis.
+              </p>
+              <div class="pillar-highlights" id="pillarHighlights">
+                <span>Pochampally Ikat</span>
+                <span>Gadwal Zari</span>
+                <span>Temple Jewelry</span>
+                <span>Jasmine Gajra</span>
               </div>
             </div>
           </div>
@@ -394,29 +425,29 @@
     </section>
 
     <!-- ======================================================================
-         D. DISTRICT AUDITIONS SECTION (6 DISTRICTS)
+         E. ARCHED ROYAL INVITATION DOORS — DISTRICT AUDITIONS
          ====================================================================== -->
-    <section class="section section-alt" id="auditions">
-      <div class="section-mandala mandala-right" aria-hidden="true"></div>
+    <section class="section" id="auditions">
+      <svg class="section-watermark wm-mandala-l" viewBox="0 0 400 400" aria-hidden="true">
+        <use href="#s-mandala"></use>
+      </svg>
+
       <div class="container">
-        <div class="section-header reveal">
-          <div class="eyebrow"><span class="dot"></span> Statewide Search <span class="dot"></span></div>
-          <h2 class="section-title gold-text">District Auditions Across Telangana</h2>
-          <p class="section-subtitle">
-            Step onto the royal stage closest to you. Select your district below to begin your registration with your audition city pre-selected.
+        <div class="section-heading reveal">
+          <div class="kicker">District Auditions</div>
+          <h2 class="section-title gold-metallic">Royal Invitation Doors Across Telangana</h2>
+          <p class="section-lead">
+            Seven hallowed centres awaiting Telangana’s most inspiring women. Choose your district door to open the registration desk with your city pre-selected.
           </p>
-          <div class="gold-divider" aria-hidden="true">
-            <svg viewBox="0 0 40 28"><use href="#icon-lotus"></use></svg>
+          <div class="palace-divider" aria-hidden="true">
+            <svg viewBox="0 0 48 30"><use href="#s-lotus"></use></svg>
           </div>
         </div>
 
-        <div class="districts-grid">
+        <div class="doors-grid">
           <!-- 1. Warangal -->
-          <article class="ornate-card district-card reveal">
-            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-            <div class="district-icon-ring" aria-hidden="true">
-              <!-- Kakatiya Kala Thoranam motif -->
+          <article class="royal-door reveal">
+            <div class="door-medallion" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                 <path d="M6 34 V14 M34 34 V14 M11 34 V16 M29 34 V16" />
                 <path d="M4 14 Q20 4 36 14" />
@@ -425,39 +456,33 @@
                 <line x1="3" y1="34" x2="37" y2="34" />
               </svg>
             </div>
-            <span class="district-num">Audition Centre 01</span>
-            <h3 class="district-name gold-text">Warangal</h3>
-            <p class="district-heritage">Land of the historic Kakatiya Kala Thoranam &amp; timeless royal valor.</p>
-            <span class="emerald-badge district-tag">District Level Round</span>
-            <a href="#register" class="btn btn-outline btn-sm" data-select-district="Warangal">Register for Warangal</a>
+            <span class="door-kicker">Invitation 01</span>
+            <h3 class="door-city gold-metallic">Warangal</h3>
+            <p class="door-desc">Crowned by the iconic Kakatiya Kala Thoranam and proud royal legacy.</p>
+            <span class="ceremonial-pill door-motif-tag">Kakatiya Heritage</span>
+            <a href="#register" class="btn btn-temple btn-sm" data-select-district="Warangal">Register for Warangal</a>
           </article>
 
           <!-- 2. Khammam -->
-          <article class="ornate-card district-card reveal reveal-delay-1">
-            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-            <div class="district-icon-ring" aria-hidden="true">
-              <!-- Heritage Fort / Diya motif -->
+          <article class="royal-door reveal d1">
+            <div class="door-medallion" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
                 <path d="M5 33 V15 H11 V19 H17 V13 H23 V19 H29 V15 H35 V33 Z" />
                 <path d="M16 33 V25 C16 22 24 22 24 25 V33" />
-                <path d="M20 6 V13" />
-                <circle cx="20" cy="6" r="2" fill="currentColor" />
+                <circle cx="20" cy="6" r="2.2" fill="currentColor" />
+                <line x1="20" y1="8.2" x2="20" y2="13" />
               </svg>
             </div>
-            <span class="district-num">Audition Centre 02</span>
-            <h3 class="district-name gold-text">Khammam</h3>
-            <p class="district-heritage">Celebrating Khammam’s vibrant greenery, fort heritage &amp; warm grace.</p>
-            <span class="emerald-badge district-tag">District Level Round</span>
-            <a href="#register" class="btn btn-outline btn-sm" data-select-district="Khammam">Register for Khammam</a>
+            <span class="door-kicker">Invitation 02</span>
+            <h3 class="door-city gold-metallic">Khammam</h3>
+            <p class="door-desc">Where historic hill forts meet blooming festive grace and warmth.</p>
+            <span class="ceremonial-pill door-motif-tag">Fort &amp; Floral</span>
+            <a href="#register" class="btn btn-temple btn-sm" data-select-district="Khammam">Register for Khammam</a>
           </article>
 
           <!-- 3. Karimnagar -->
-          <article class="ornate-card district-card reveal reveal-delay-2">
-            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-            <div class="district-icon-ring" aria-hidden="true">
-              <!-- Silver Filigree / Temple Lotus motif -->
+          <article class="royal-door reveal d2">
+            <div class="door-medallion" aria-hidden="true">
               <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
                 <circle cx="20" cy="20" r="14" stroke-dasharray="3 2" />
                 <circle cx="20" cy="20" r="6" />
@@ -465,50 +490,41 @@
                 <path d="M10 10 L15.5 15.5 M24.5 24.5 L30 30 M30 10 L24.5 15.5 M15.5 24.5 L10 30" />
               </svg>
             </div>
-            <span class="district-num">Audition Centre 03</span>
-            <h3 class="district-name gold-text">Karimnagar</h3>
-            <p class="district-heritage">Inspired by world-famed silver filigree artistry &amp; soulful traditions.</p>
-            <span class="emerald-badge district-tag">District Level Round</span>
-            <a href="#register" class="btn btn-outline btn-sm" data-select-district="Karimnagar">Register for Karimnagar</a>
+            <span class="door-kicker">Invitation 03</span>
+            <h3 class="door-city gold-metallic">Karimnagar</h3>
+            <p class="door-desc">Celebrated for exquisite silver filigree craft &amp; sacred temple artistry.</p>
+            <span class="ceremonial-pill door-motif-tag">Silver Filigree</span>
+            <a href="#register" class="btn btn-temple btn-sm" data-select-district="Karimnagar">Register for Karimnagar</a>
           </article>
 
           <!-- 4. Adilabad -->
-          <article class="ornate-card district-card reveal reveal-delay-3">
-            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-            <div class="district-icon-ring" aria-hidden="true">
-              <!-- Sacred Lotus / Waterfall Nature motif -->
-              <svg viewBox="0 0 40 28" fill="currentColor"><use href="#icon-lotus"></use></svg>
+          <article class="royal-door reveal d3">
+            <div class="door-medallion" aria-hidden="true">
+              <svg viewBox="0 0 48 30" fill="currentColor"><use href="#s-lotus"></use></svg>
             </div>
-            <span class="district-num">Audition Centre 04</span>
-            <h3 class="district-name gold-text">Adilabad</h3>
-            <p class="district-heritage">Honouring Nirmal art, lush hills &amp; proud indigenous cultural roots.</p>
-            <span class="emerald-badge district-tag">District Level Round</span>
-            <a href="#register" class="btn btn-outline btn-sm" data-select-district="Adilabad">Register for Adilabad</a>
+            <span class="door-kicker">Invitation 04</span>
+            <h3 class="door-city gold-metallic">Adilabad</h3>
+            <p class="door-desc">Land of cascading waterfalls, Nirmal folk art &amp; pure heritage spirit.</p>
+            <span class="ceremonial-pill door-motif-tag">Folk &amp; Nature</span>
+            <a href="#register" class="btn btn-temple btn-sm" data-select-district="Adilabad">Register for Adilabad</a>
           </article>
 
           <!-- 5. Ranga Reddy -->
-          <article class="ornate-card district-card reveal reveal-delay-4">
-            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-            <div class="district-icon-ring" aria-hidden="true">
-              <!-- Royal Diya Lamp motif -->
-              <svg viewBox="0 0 36 36"><use href="#icon-diya"></use></svg>
+          <article class="royal-door reveal d4">
+            <div class="door-medallion" aria-hidden="true">
+              <svg viewBox="0 0 36 36"><use href="#s-diya"></use></svg>
             </div>
-            <span class="district-num">Audition Centre 05</span>
-            <h3 class="district-name gold-text">Ranga Reddy</h3>
-            <p class="district-heritage">Where serene rural heritage meets modern empowered womanhood.</p>
-            <span class="emerald-badge district-tag">District Level Round</span>
-            <a href="#register" class="btn btn-outline btn-sm" data-select-district="Ranga Reddy">Register for Ranga Reddy</a>
+            <span class="door-kicker">Invitation 05</span>
+            <h3 class="door-city gold-metallic">Ranga Reddy</h3>
+            <p class="door-desc">Heritage pavilions uniting timeless village grace with modern confidence.</p>
+            <span class="ceremonial-pill door-motif-tag">Royal Pavilion</span>
+            <a href="#register" class="btn btn-temple btn-sm" data-select-district="Ranga Reddy">Register for Ranga Reddy</a>
           </article>
 
           <!-- 6. Mahabubnagar -->
-          <article class="ornate-card district-card reveal reveal-delay-5">
-            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-            <div class="district-icon-ring" aria-hidden="true">
-              <!-- Iconic Pillalamarri Banyan Tree motif -->
-              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <article class="royal-door reveal d5">
+            <div class="door-medallion" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
                 <path d="M20 34 V20" />
                 <path d="M12 34 V23 M28 34 V23" stroke-dasharray="2 2" />
                 <path d="M7 22 C7 12 13 8 20 8 C27 8 33 12 33 22 C28 24 12 24 7 22 Z" />
@@ -516,24 +532,22 @@
                 <line x1="5" y1="34" x2="35" y2="34" />
               </svg>
             </div>
-            <span class="district-num">Audition Centre 06</span>
-            <h3 class="district-name gold-text">Mahabubnagar</h3>
-            <p class="district-heritage">Home of the ancient Pillalamarri Banyan Tree &amp; proud Palamuru traditions.</p>
-            <span class="emerald-badge district-tag">District Level Round</span>
-            <a href="#register" class="btn btn-outline btn-sm" data-select-district="Mahabubnagar">Register for Mahabubnagar</a>
+            <span class="door-kicker">Invitation 06</span>
+            <h3 class="door-city gold-metallic">Mahabubnagar</h3>
+            <p class="door-desc">Rooted beneath the sacred Pillalamarri banyan &amp; proud Palamuru culture.</p>
+            <span class="ceremonial-pill door-motif-tag">Palamuru Pride</span>
+            <a href="#register" class="btn btn-temple btn-sm" data-select-district="Mahabubnagar">Register for Mahabubnagar</a>
           </article>
 
-          <!-- 7. Hyderabad -->
-          <article class="ornate-card district-card finale-host reveal reveal-delay-5">
-            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-            <div class="district-icon-ring" aria-hidden="true">
-              <svg viewBox="0 0 120 110"><use href="#icon-charminar"></use></svg>
+          <!-- 7. Hyderabad (Grand Finale Host City Door) -->
+          <article class="royal-door finale-door reveal d5">
+            <div class="door-medallion" aria-hidden="true">
+              <svg viewBox="0 0 120 110"><use href="#s-charminar"></use></svg>
             </div>
-            <span class="district-num">Audition Centre 07</span>
-            <h3 class="district-name gold-text">Hyderabad</h3>
-            <p class="district-heritage">The royal City of Pearls — home to our Semi Finals &amp; Grand Finale.</p>
-            <span class="emerald-badge district-tag">Finale Host City</span>
+            <span class="door-kicker">Invitation 07 &bull; Host City</span>
+            <h3 class="door-city gold-metallic">Hyderabad</h3>
+            <p class="door-desc">The jewel of the Deccan — hosting our Semi Finals &amp; candle-lit Grand Finale coronation gala.</p>
+            <span class="ceremonial-pill door-motif-tag">Grand Finale Palace</span>
             <a href="#register" class="btn btn-gold btn-sm" data-select-district="Hyderabad">Register for Hyderabad</a>
           </article>
         </div>
@@ -541,157 +555,119 @@
     </section>
 
     <!-- ======================================================================
-         E. THE ROYAL JOURNEY (3-STAGE TIMELINE)
+         F. THE ROYAL JOURNEY (3-STAGE COURTYARD TIMELINE)
          ====================================================================== -->
-    <section class="section journey-section" id="journey">
-      <div
-        class="journey-charminar-bg"
-        style="background-image:url('assets/finale-charminar-stage.jpg');"
-        aria-hidden="true"
-      ></div>
-
+    <section class="section section-surface" id="journey">
+      <div class="journey-bg-photo" style="background-image:url('assets/finale-charminar-stage.jpg');" aria-hidden="true"></div>
       <div class="container">
-        <div class="section-header reveal">
-          <div class="eyebrow"><span class="dot"></span> Path to the Crown <span class="dot"></span></div>
-          <h2 class="section-title gold-text">The Royal Journey</h2>
-          <p class="section-subtitle">
-            Three unforgettable stages leading Telangana’s finest women from their home districts to the golden Grand Finale stage in Hyderabad.
+        <div class="section-heading reveal">
+          <div class="kicker">Path to the Crown</div>
+          <h2 class="section-title gold-metallic">The Royal Journey</h2>
+          <p class="section-lead">
+            From your home district’s traditional stage to the luminous golden Charminar Grand Finale in Hyderabad.
           </p>
-          <div class="gold-divider" aria-hidden="true">
-            <svg viewBox="0 0 40 28"><use href="#icon-lotus"></use></svg>
+          <div class="palace-divider" aria-hidden="true">
+            <svg viewBox="0 0 48 30"><use href="#s-lotus"></use></svg>
           </div>
         </div>
 
-        <div class="journey-roadmap">
-          <!-- Stage 1 -->
-          <div class="journey-stage reveal">
-            <div class="stage-node">
-              <span>Stage</span>
-              <strong class="gold-text">01</strong>
-            </div>
-            <div class="ornate-card stage-card">
-              <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-              <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-              <span class="emerald-badge stage-location">7 Districts Across Telangana</span>
-              <h3 class="stage-title gold-text">District Level Auditions</h3>
-              <p class="stage-desc">
-                Showcase your traditional attire, graceful introduction, cultural talent, and confidence in Warangal, Khammam, Karimnagar, Adilabad, Ranga Reddy, Mahabubnagar, or Hyderabad.
-              </p>
+        <div class="journey-track">
+          <div class="journey-step reveal">
+            <div class="step-seal"><span>Stage</span><strong class="gold-metallic">01</strong></div>
+            <div class="filigree-glass step-body">
+              <span class="corner-filigree tl"></span><span class="corner-filigree tr"></span>
+              <span class="corner-filigree bl"></span><span class="corner-filigree br"></span>
+              <span class="ceremonial-pill">7 Telangana Districts</span>
+              <h3 class="gold-metallic">District Auditions</h3>
+              <p>Step forward in your finest silk saree to present your traditional introduction, cultural grace, and heartfelt talent in your nearest audition city.</p>
             </div>
           </div>
 
-          <!-- Stage 2 -->
-          <div class="journey-stage reveal reveal-delay-2">
-            <div class="stage-node">
-              <span>Stage</span>
-              <strong class="gold-text">02</strong>
-            </div>
-            <div class="ornate-card stage-card">
-              <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-              <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-              <span class="emerald-badge stage-location">Hyderabad</span>
-              <h3 class="stage-title gold-text">Semi Finals</h3>
-              <p class="stage-desc">
-                District finalists convene in Hyderabad for intensive traditional grooming, cultural expression rounds, heritage saree presentation, and personality mentoring by esteemed judges.
-              </p>
+          <div class="journey-step reveal d2">
+            <div class="step-seal"><span>Stage</span><strong class="gold-metallic">02</strong></div>
+            <div class="filigree-glass step-body">
+              <span class="corner-filigree tl"></span><span class="corner-filigree tr"></span>
+              <span class="corner-filigree bl"></span><span class="corner-filigree br"></span>
+              <span class="ceremonial-pill">Hyderabad</span>
+              <h3 class="gold-metallic">Royal Semi Finals</h3>
+              <p>District queens unite in Hyderabad for curated grooming, classical stage walk mentoring, heritage expression rounds, and royal hospitality.</p>
             </div>
           </div>
 
-          <!-- Stage 3 -->
-          <div class="journey-stage reveal reveal-delay-4">
-            <div class="stage-node">
-              <span>Stage</span>
-              <strong class="gold-text">03</strong>
-            </div>
-            <div class="ornate-card stage-card finale">
-              <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-              <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-              <span class="emerald-badge stage-location">Grand Finale &bull; Hyderabad</span>
-              <h3 class="stage-title gold-text">Grand Finale</h3>
-              <p class="stage-desc">
-                A dazzling royal coronation night celebrating Telangana’s heritage beneath golden lights, where the crowns, trophies, and prestigious state titles are bestowed.
-              </p>
-              <svg class="finale-charminar-svg" viewBox="0 0 120 110" aria-hidden="true">
-                <use href="#icon-charminar"></use>
-              </svg>
+          <div class="journey-step reveal d4">
+            <div class="step-seal"><span>Stage</span><strong class="gold-metallic">03</strong></div>
+            <div class="filigree-glass step-body">
+              <span class="corner-filigree tl"></span><span class="corner-filigree tr"></span>
+              <span class="corner-filigree bl"></span><span class="corner-filigree br"></span>
+              <span class="ceremonial-pill">Grand Gala &bull; Hyderabad</span>
+              <h3 class="gold-metallic">The Grand Finale</h3>
+              <p>An unforgettable candle-lit palace coronation night beneath shimmering chandeliers, golden Charminar arches, and the pride of Telangana.</p>
+              <svg class="step-charminar" viewBox="0 0 120 110" aria-hidden="true"><use href="#s-charminar"></use></svg>
             </div>
           </div>
         </div>
 
-        <!-- Grand Finale Visual Banner -->
-        <div class="finale-feature-banner reveal">
-          <img
-            src="assets/finale-charminar-stage.jpg"
-            alt="Opulent Grand Finale stage in Hyderabad featuring a glowing golden Charminar silhouette framed by maroon velvet drapes and brass diyas"
-            loading="lazy"
-          />
-          <div class="finale-banner-text">
-            <span class="emerald-badge">Grand Finale Venue &bull; Hyderabad</span>
-            <h3 class="gold-text">Where Telangana’s Royal Crown Awaits</h3>
-            <p>Experience a breathtaking coronation evening steeped in Charminar grandeur, marigold garlands, brass diyas, and the applause of our Telangana community.</p>
+        <div class="finale-showcase reveal">
+          <img src="assets/finale-charminar-stage.jpg" alt="Illuminated golden Charminar royal Grand Finale stage framed by deep velvet drapes and glowing brass diyas" loading="lazy" />
+          <div class="finale-showcase-copy">
+            <span class="ceremonial-pill">Hyderabad Coronation Evening</span>
+            <h3 class="gold-metallic">Where Telangana’s Royal Crown Awaits</h3>
+            <p>Walk beneath marigold garlands, golden brass lamps, and the roaring applause of a proud state.</p>
           </div>
-          <a href="#register" class="btn btn-gold">Claim Your Audition Slot</a>
+          <a href="#register" class="btn btn-gold btn-glow-pulse">Reserve Your Entry</a>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         F. EXCLUSIVE HIGHLIGHTS & BENEFITS (4 ORNAMENTAL CARDS)
+         G. EXCLUSIVE HIGHLIGHTS (4 ORNATE PILLARS)
          ====================================================================== -->
-    <section class="section section-alt" id="highlights">
+    <section class="section" id="highlights">
+      <svg class="section-watermark wm-mandala-r" viewBox="0 0 400 400" aria-hidden="true">
+        <use href="#s-mandala"></use>
+      </svg>
+
       <div class="container">
-        <div class="section-header reveal">
-          <div class="eyebrow"><span class="dot"></span> Pageant Privileges <span class="dot"></span></div>
-          <h2 class="section-title gold-text">Exclusive Highlights &amp; Benefits</h2>
-          <p class="section-subtitle">
-            Every contestant receives royal mentorship, state-wide recognition, and cherished honours celebrating Telangana’s traditional grace.
+        <div class="section-heading reveal">
+          <div class="kicker">Pageant Privileges</div>
+          <h2 class="section-title gold-metallic">Exclusive Highlights &amp; Honours</h2>
+          <p class="section-lead">
+            Royal crowns, state-wide media spotlights, and distinguished mentorship designed for lifelong legacy.
           </p>
-          <div class="gold-divider" aria-hidden="true">
-            <svg viewBox="0 0 40 28"><use href="#icon-lotus"></use></svg>
+          <div class="palace-divider" aria-hidden="true">
+            <svg viewBox="0 0 48 30"><use href="#s-lotus"></use></svg>
           </div>
         </div>
 
         <div class="highlights-grid">
-          <!-- 1. Exclusive Titles -->
-          <article class="ornate-card highlight-card reveal">
-            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-            <div class="highlight-icon" aria-hidden="true">
-              <svg viewBox="0 0 64 44"><use href="#icon-crown"></use></svg>
-            </div>
-            <h3 class="gold-text">Exclusive Titles</h3>
-            <p>Miss Telangana &amp; Special Traditional Titles honouring grace, heritage elegance, cultural talent, and inspirational leadership.</p>
-            <div class="highlight-pills">
-              <span>Main Crown</span>
-              <span>Special Titles</span>
-            </div>
+          <article class="filigree-glass highlight-pillar reveal">
+            <span class="corner-filigree tl"></span><span class="corner-filigree tr"></span>
+            <span class="corner-filigree bl"></span><span class="corner-filigree br"></span>
+            <div class="pillar-diamond"><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#s-crown"></use></svg></div>
+            <h3 class="gold-metallic">Exclusive Titles</h3>
+            <p>Miss Telangana &amp; Special Traditional Titles celebrating silk grace, eloquence, artistry, and cultural pride.</p>
+            <div class="highlight-tags"><span>Main Crown</span><span>Special Honours</span></div>
           </article>
 
-          <!-- 2. Attractive Prizes -->
-          <article class="ornate-card highlight-card reveal reveal-delay-1">
-            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-            <div class="highlight-icon" aria-hidden="true">
+          <article class="filigree-glass highlight-pillar reveal d1">
+            <span class="corner-filigree tl"></span><span class="corner-filigree tr"></span>
+            <span class="corner-filigree bl"></span><span class="corner-filigree br"></span>
+            <div class="pillar-diamond">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M6 9H4a2 2 0 01-2-2V5h4M18 9h2a2 2 0 002-2V5h-4" />
                 <path d="M6 4h12v6a6 6 0 01-12 0V4z" />
                 <path d="M12 16v4M8 20h8" />
               </svg>
             </div>
-            <h3 class="gold-text">Attractive Prizes</h3>
-            <p>Royal Crowns, gleaming engraved Trophies, and official State-level Certificates celebrating your achievement for a lifetime.</p>
-            <div class="highlight-pills">
-              <span>Royal Crowns</span>
-              <span>Trophies</span>
-              <span>Certificates</span>
-            </div>
+            <h3 class="gold-metallic">Attractive Prizes</h3>
+            <p>Jeweled royal crowns, gleaming engraved trophies, and official state certificates treasured for generations.</p>
+            <div class="highlight-tags"><span>Royal Crowns</span><span>Trophies</span><span>Certificates</span></div>
           </article>
 
-          <!-- 3. Media Coverage -->
-          <article class="ornate-card highlight-card reveal reveal-delay-2">
-            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-            <div class="highlight-icon" aria-hidden="true">
+          <article class="filigree-glass highlight-pillar reveal d2">
+            <span class="corner-filigree tl"></span><span class="corner-filigree tr"></span>
+            <span class="corner-filigree bl"></span><span class="corner-filigree br"></span>
+            <div class="pillar-diamond">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="7" width="20" height="13" rx="2" />
                 <path d="M8 2l4 5 4-5" />
@@ -699,137 +675,224 @@
                 <path d="M15 11.5h3M15 15.5h3" />
               </svg>
             </div>
-            <h3 class="gold-text">Media Coverage</h3>
-            <p>Extensive visibility across Television broadcasts, Digital media portals, Social highlights, and prominent Print publications.</p>
-            <div class="highlight-pills">
-              <span>TV</span>
-              <span>Digital</span>
-              <span>Print Platforms</span>
-            </div>
+            <h3 class="gold-metallic">Media Coverage</h3>
+            <p>Prominent coverage across Television broadcasts, Digital portals, and leading Print publications statewide.</p>
+            <div class="highlight-tags"><span>TV</span><span>Digital</span><span>Print</span></div>
           </article>
 
-          <!-- 4. Professional Training -->
-          <article class="ornate-card highlight-card reveal reveal-delay-3">
-            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-            <div class="highlight-icon" aria-hidden="true">
+          <article class="filigree-glass highlight-pillar reveal d3">
+            <span class="corner-filigree tl"></span><span class="corner-filigree tr"></span>
+            <span class="corner-filigree bl"></span><span class="corner-filigree br"></span>
+            <div class="pillar-diamond">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-4.9 3.6 1.9-5.8L4 8.8h6.1L12 3z" />
               </svg>
             </div>
-            <h3 class="gold-text">Professional Training</h3>
-            <p>Guided grooming sessions covering traditional saree presentation, graceful ramp walk, talent showcase, and personality development.</p>
-            <div class="highlight-pills">
-              <span>Grooming</span>
-              <span>Ramp Walk</span>
-              <span>Talent</span>
-            </div>
+            <h3 class="gold-metallic">Royal Grooming</h3>
+            <p>Expert mentoring in traditional saree poise, graceful ramp walk, talent presentation, and personality development.</p>
+            <div class="highlight-tags"><span>Grooming</span><span>Walk</span><span>Talent</span></div>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         G. REGISTRATION FORM SECTION ("BE THE NEXT MRS. TELANGANA")
+         H. TRADITIONAL MASONRY PHOTO GALLERY
+         ====================================================================== -->
+    <section class="section section-surface" id="gallery">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="kicker">Visual Archive</div>
+          <h2 class="section-title gold-metallic">The Royal Heritage Gallery</h2>
+          <p class="section-lead">
+            Strictly authentic silk sarees, Kemp temple gold, jasmine gajras, Bathukamma blooms, classical dance, and candle-lit palace stages.
+          </p>
+          <div class="palace-divider" aria-hidden="true">
+            <svg viewBox="0 0 48 30"><use href="#s-lotus"></use></svg>
+          </div>
+        </div>
+
+        <div class="gallery-tabs reveal" role="tablist" aria-label="Gallery Filters">
+          <button type="button" class="g-tab active" data-filter="all">All Heritage</button>
+          <button type="button" class="g-tab" data-filter="portraits">Royal Portraits</button>
+          <button type="button" class="g-tab" data-filter="culture">Silk &amp; Culture</button>
+          <button type="button" class="g-tab" data-filter="stage">Crown &amp; Stage</button>
+        </div>
+
+        <div class="gallery-masonry reveal">
+          <figure class="gallery-tile" data-category="portraits">
+            <div class="gallery-frame">
+              <img src="assets/hero-queen.jpg" alt="Regal Telangana woman in emerald green Kanjeevaram silk saree and golden crown" loading="lazy" />
+              <figcaption class="gallery-meta"><span>Royal Portrait</span><h4>Emerald Kanjeevaram &amp; Crown</h4></figcaption>
+            </div>
+          </figure>
+          <figure class="gallery-tile" data-category="portraits">
+            <div class="gallery-frame">
+              <img src="assets/traditional-pochampally-queen.jpg" alt="Telangana woman in Pochampally Ikat silk saree with antique crown and Bathukamma" loading="lazy" />
+              <figcaption class="gallery-meta"><span>Royal Portrait</span><h4>Pochampally Silk &amp; Bathukamma</h4></figcaption>
+            </div>
+          </figure>
+          <figure class="gallery-tile" data-category="stage">
+            <div class="gallery-frame">
+              <img src="assets/royal-crown-velvet.jpg" alt="Antique gold ruby and emerald royal crown on velvet beside brass diyas" loading="lazy" />
+              <figcaption class="gallery-meta"><span>Royal Crown</span><h4>Jewelled Temple Crown</h4></figcaption>
+            </div>
+          </figure>
+          <figure class="gallery-tile" data-category="portraits">
+            <div class="gallery-frame">
+              <img src="assets/traditional-diya-queen.jpg" alt="Radiant Telangana woman in deep maroon Gadwal silk saree holding lit brass deepam" loading="lazy" />
+              <figcaption class="gallery-meta"><span>Traditional Portrait</span><h4>Maroon Gadwal &amp; Deepam</h4></figcaption>
+            </div>
+          </figure>
+          <figure class="gallery-tile" data-category="culture">
+            <div class="gallery-frame">
+              <img src="assets/culture-bathukamma.jpg" alt="Telangana women celebrating Bathukamma in Gadwal and Pochampally silk sarees" loading="lazy" />
+              <figcaption class="gallery-meta"><span>Festive Culture</span><h4>Bathukamma Floral Gala</h4></figcaption>
+            </div>
+          </figure>
+          <figure class="gallery-tile" data-category="stage">
+            <div class="gallery-frame">
+              <img src="assets/finale-charminar-stage.jpg" alt="Hyderabad Grand Finale stage with golden Charminar silhouette and maroon drapes" loading="lazy" />
+              <figcaption class="gallery-meta"><span>Grand Finale</span><h4>Charminar Coronation Stage</h4></figcaption>
+            </div>
+          </figure>
+          <figure class="gallery-tile" data-category="portraits">
+            <div class="gallery-frame">
+              <img src="assets/dance-temple.jpg" alt="Classical dancer in emerald saree before carved stone temple" loading="lazy" />
+              <figcaption class="gallery-meta"><span>Temple Grace</span><h4>Emerald Heritage Pose</h4></figcaption>
+            </div>
+          </figure>
+          <figure class="gallery-tile" data-category="culture">
+            <div class="gallery-frame">
+              <img src="assets/crown-1.jpg" alt="Antique gold Lakshmi temple ornament on crimson velvet" loading="lazy" />
+              <figcaption class="gallery-meta"><span>Heirloom Gold</span><h4>Lakshmi Temple Craft</h4></figcaption>
+            </div>
+          </figure>
+          <figure class="gallery-tile" data-category="portraits">
+            <div class="gallery-frame">
+              <img src="assets/dance-1.jpg" alt="Classical dancer in crimson and gold silk attire with jasmine gajra" loading="lazy" />
+              <figcaption class="gallery-meta"><span>Classical Art</span><h4>Mudra &amp; Rhythm</h4></figcaption>
+            </div>
+          </figure>
+          <figure class="gallery-tile" data-category="stage">
+            <div class="gallery-frame">
+              <img src="assets/diya-marigold.jpg" alt="Ornate tiered golden peacock brass diya lamp" loading="lazy" />
+              <figcaption class="gallery-meta"><span>Ceremonial Glow</span><h4>Peacock Brass Deepam</h4></figcaption>
+            </div>
+          </figure>
+          <figure class="gallery-tile" data-category="culture">
+            <div class="gallery-frame">
+              <img src="assets/dance-2.jpg" alt="Classical performer in maroon and emerald silk on stage" loading="lazy" />
+              <figcaption class="gallery-meta"><span>Stage Artistry</span><h4>Telugu Classical Expression</h4></figcaption>
+            </div>
+          </figure>
+          <figure class="gallery-tile" data-category="stage">
+            <div class="gallery-frame">
+              <img src="assets/charminar-night-1.jpg" alt="Illuminated Charminar monument in Hyderabad at night" loading="lazy" />
+              <figcaption class="gallery-meta"><span>Hyderabad Icon</span><h4>Charminar at Dusk</h4></figcaption>
+            </div>
+          </figure>
+          <figure class="gallery-tile" data-category="culture">
+            <div class="gallery-frame">
+              <img src="assets/green-saree-jewel.jpg" alt="Woman in golden and emerald silk saree adorned with marigolds" loading="lazy" />
+              <figcaption class="gallery-meta"><span>Festive Silk</span><h4>Marigold &amp; Gold Zari</h4></figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         I. REGISTRATION DESK ("BE THE NEXT MRS. TELANGANA")
          ====================================================================== -->
     <section class="section" id="register">
-      <div class="section-mandala mandala-left-soft" aria-hidden="true"></div>
+      <svg class="section-watermark wm-mandala-l" viewBox="0 0 400 400" aria-hidden="true">
+        <use href="#s-mandala"></use>
+      </svg>
+
       <div class="container">
-        <div class="section-header reveal">
-          <div class="eyebrow"><span class="dot"></span> Registrations Open <span class="dot"></span></div>
-          <h2 class="section-title gold-text">Be the Next Mrs. Telangana</h2>
-          <p class="section-subtitle">
-            Complete the royal registration form below to reserve your place at your chosen district audition. Our Telangana, Our Culture begins with you.
+        <div class="section-heading reveal">
+          <div class="kicker">Registrations Open</div>
+          <h2 class="section-title gold-metallic">Be the Next Mrs. Telangana</h2>
+          <p class="section-lead">
+            Reserve your royal audition invitation below. Our coordinators will share your venue timings and ceremonial schedule.
           </p>
-          <div class="gold-divider" aria-hidden="true">
-            <svg viewBox="0 0 40 28"><use href="#icon-lotus"></use></svg>
+          <div class="palace-divider" aria-hidden="true">
+            <svg viewBox="0 0 48 30"><use href="#s-lotus"></use></svg>
           </div>
         </div>
 
         <div class="register-grid">
-          <!-- Left Info & Instant Assist Card -->
-          <aside class="ornate-card register-aside reveal">
-            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
-            <span class="emerald-badge">Official Entry Desk</span>
-            <h3 class="gold-text">Your Heritage Moment</h3>
-            <p>
-              Whether you are a homemaker, artist, educator, entrepreneur, or cultural ambassador — if you cherish Telangana’s traditions, this crown awaits your story.
-            </p>
+          <aside class="filigree-glass register-info reveal">
+            <span class="corner-filigree tl"></span><span class="corner-filigree tr"></span>
+            <span class="corner-filigree bl"></span><span class="corner-filigree br"></span>
+            <span class="ceremonial-pill">Official Entry Desk</span>
+            <h3 class="gold-metallic">Your Heritage Moment</h3>
+            <p>Whether you are a homemaker, artist, educator, entrepreneur, or cultural ambassador — this palace stage honours your grace and story.</p>
 
-            <ul class="aside-checklist">
+            <ul class="check-list">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12" /></svg>
                 <span>Open to inspiring women celebrating traditional Telugu values.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Strictly traditional attire: silk sarees &amp; classic gold ornaments.</span>
+                <span>100% traditional dress code: silk sarees &amp; classic gold jewelry.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Auditions across 7 districts leading to the Hyderabad Grand Finale.</span>
+                <span>Auditions across 7 districts leading to Hyderabad Grand Finale.</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12" /></svg>
-                <span>Instant coordinator assistance via phone or WhatsApp.</span>
+                <span>Direct coordinator assistance via phone &amp; WhatsApp.</span>
               </li>
             </ul>
 
-            <div class="instant-assist">
-              <div class="instant-assist-label">Need Instant Assistance?</div>
-              <div class="assist-btns">
-                <a href="tel:9966504449" class="btn btn-outline btn-sm">
-                  <svg width="16" height="16" aria-hidden="true"><use href="#icon-phone"></use></svg>
+            <div class="assist-box">
+              <span>Instant Assistance</span>
+              <div class="assist-stack">
+                <a href="tel:9966504449" class="btn btn-temple btn-sm">
+                  <svg width="15" height="15" aria-hidden="true"><use href="#s-phone"></use></svg>
                   Call 9966504449
                 </a>
-                <a
-                  href="https://wa.me/919966504449?text=Namaskaram!%20I%20would%20like%20details%20about%20Mahaa%20Srimathi%20Telangana%20auditions."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-emerald btn-sm"
-                >
-                  <svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+                <a href="https://wa.me/919966504449?text=Namaskaram!%20I%20would%20like%20details%20about%20Mahaa%20Srimathi%20Telangana%20auditions." target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm">
+                  <svg width="15" height="15" fill="currentColor" aria-hidden="true"><use href="#s-wa"></use></svg>
                   WhatsApp Chat
                 </a>
               </div>
             </div>
           </aside>
 
-          <!-- Luxury Dark-Maroon Registration Form -->
-          <div class="ornate-card register-form-card reveal reveal-delay-2">
-            <span class="corner-ornament tl"></span><span class="corner-ornament tr"></span>
-            <span class="corner-ornament bl"></span><span class="corner-ornament br"></span>
+          <div class="filigree-glass register-card reveal d2">
+            <span class="corner-filigree tl"></span><span class="corner-filigree tr"></span>
+            <span class="corner-filigree bl"></span><span class="corner-filigree br"></span>
 
             <form id="registrationForm" novalidate>
               <div class="form-grid">
-                <div class="form-group">
+                <div class="field">
                   <label for="regName">Full Name *</label>
-                  <input type="text" id="regName" name="fullName" placeholder="e.g., Padmavathi Reddy" required autocomplete="name" />
-                  <span class="form-error" id="errName"></span>
+                  <input type="text" id="regName" placeholder="e.g., Padmavathi Reddy" required autocomplete="name" />
+                  <span class="field-err" id="errName"></span>
                 </div>
-
-                <div class="form-group">
+                <div class="field">
                   <label for="regAge">Age *</label>
-                  <input type="number" id="regAge" name="age" min="18" max="65" placeholder="e.g., 28" required />
-                  <span class="form-error" id="errAge"></span>
+                  <input type="number" id="regAge" min="18" max="65" placeholder="e.g., 28" required />
+                  <span class="field-err" id="errAge"></span>
                 </div>
-
-                <div class="form-group">
+                <div class="field">
                   <label for="regPhone">Phone Number *</label>
-                  <input type="tel" id="regPhone" name="phone" placeholder="10-digit mobile number" required autocomplete="tel" />
-                  <span class="form-error" id="errPhone"></span>
+                  <input type="tel" id="regPhone" placeholder="10-digit mobile number" required autocomplete="tel" />
+                  <span class="field-err" id="errPhone"></span>
                 </div>
-
-                <div class="form-group">
+                <div class="field">
                   <label for="regEmail">Email Address *</label>
-                  <input type="email" id="regEmail" name="email" placeholder="you@example.com" required autocomplete="email" />
-                  <span class="form-error" id="errEmail"></span>
+                  <input type="email" id="regEmail" placeholder="you@example.com" required autocomplete="email" />
+                  <span class="field-err" id="errEmail"></span>
                 </div>
-
-                <div class="form-group full">
+                <div class="field full">
                   <label for="regDistrict">Audition City / District *</label>
-                  <select id="regDistrict" name="district" required>
+                  <select id="regDistrict" required>
                     <option value="">— Select Your Telangana District —</option>
                     <option value="Warangal">Warangal</option>
                     <option value="Khammam">Khammam</option>
@@ -839,328 +902,127 @@
                     <option value="Mahabubnagar">Mahabubnagar</option>
                     <option value="Hyderabad">Hyderabad</option>
                   </select>
-                  <span class="form-error" id="errDistrict"></span>
+                  <span class="field-err" id="errDistrict"></span>
                 </div>
-
-                <div class="form-group full">
+                <div class="field full">
                   <label for="regTalent">Traditional Talent / Brief Introduction *</label>
-                  <textarea id="regTalent" name="talent" placeholder="Share your traditional talent (classical dance, singing, storytelling, rangoli, handloom passion, community service) and a brief introduction..." required></textarea>
-                  <span class="form-error" id="errTalent"></span>
+                  <textarea id="regTalent" placeholder="Share your traditional talent (classical dance, singing, rangoli, storytelling, handloom heritage) and a brief introduction..." required></textarea>
+                  <span class="field-err" id="errTalent"></span>
                 </div>
               </div>
 
-              <div class="form-submit-row">
-                <p class="form-note">
-                  By registering, you agree to be contacted by the Mahaa Srimathi Telangana audition desk for venue &amp; schedule updates.
-                </p>
-                <button type="submit" class="btn btn-gold btn-pulse">
-                  Complete Registration
-                </button>
+              <div class="form-foot">
+                <small>By registering, you agree to receive audition timings &amp; venue updates from our official desk.</small>
+                <button type="submit" class="btn btn-gold btn-glow-pulse">Complete Registration</button>
               </div>
             </form>
 
-            <!-- Royal Confirmation State -->
-            <div class="reg-success" id="regSuccess" role="status" aria-live="polite">
-              <svg class="reg-success-crown" viewBox="0 0 64 44" aria-hidden="true"><use href="#icon-crown"></use></svg>
-              <h3 class="gold-text">Registration Request Ready!</h3>
-              <div class="reg-id-box" id="regIdCode">MST-HYD-101</div>
-              <p id="regSuccessSummary"></p>
-              <div class="reg-success-actions">
-                <a id="whatsappConfirmBtn" href="https://wa.me/919966504449" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">
-                  <svg width="17" height="17" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+            <div class="reg-done" id="regDone" role="status" aria-live="polite">
+              <svg class="done-crown" viewBox="0 0 64 44" aria-hidden="true"><use href="#s-crown"></use></svg>
+              <h3 class="gold-metallic">Invitation Reserved!</h3>
+              <div class="reg-ref" id="regRefCode">MST-HYD-101</div>
+              <p id="regDoneSummary"></p>
+              <div class="reg-done-btns">
+                <a id="waConfirmLink" href="https://wa.me/919966504449" target="_blank" rel="noopener noreferrer" class="btn btn-teal">
+                  <svg width="16" height="16" fill="currentColor" aria-hidden="true"><use href="#s-wa"></use></svg>
                   Send via WhatsApp
                 </a>
                 <a href="tel:9966504449" class="btn btn-gold">
-                  <svg width="16" height="16" aria-hidden="true"><use href="#icon-phone"></use></svg>
+                  <svg width="15" height="15" aria-hidden="true"><use href="#s-phone"></use></svg>
                   Call 9966504449
                 </a>
-                <button type="button" class="btn btn-outline btn-sm" id="registerAnotherBtn">Register Another</button>
+                <button type="button" class="btn btn-temple btn-sm" id="regResetBtn">Register Another</button>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         H. TRADITIONAL PHOTO GALLERY
-         ====================================================================== -->
-    <section class="section section-alt" id="gallery">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="eyebrow"><span class="dot"></span> Visual Heritage <span class="dot"></span></div>
-          <h2 class="section-title gold-text">Traditional Photo Gallery</h2>
-          <p class="section-subtitle">
-            Strictly authentic Telangana silk sarees, temple gold jewelry, jasmine flowers, classical artistry, royal crowns, and glowing heritage stages.
-          </p>
-          <div class="gold-divider" aria-hidden="true">
-            <svg viewBox="0 0 40 28"><use href="#icon-lotus"></use></svg>
-          </div>
-        </div>
-
-        <div class="gallery-filters reveal" role="tablist" aria-label="Gallery Categories">
-          <button class="filter-btn active" data-filter="all" type="button">All Heritage</button>
-          <button class="filter-btn" data-filter="portraits" type="button">Royal Portraits</button>
-          <button class="filter-btn" data-filter="culture" type="button">Silk &amp; Culture</button>
-          <button class="filter-btn" data-filter="stage" type="button">Crown &amp; Stage</button>
-        </div>
-
-        <div class="gallery-grid reveal">
-          <figure class="gallery-item" data-category="portraits">
-            <div class="gallery-item-inner">
-              <img src="assets/hero-queen.jpg" alt="Royal woman in emerald green Kanjeevaram silk saree with gold temple jewelry and crown" loading="lazy" />
-              <figcaption class="gallery-overlay">
-                <span>Royal Portrait</span>
-                <h4>Emerald Silk &amp; Golden Crown</h4>
-              </figcaption>
-            </div>
-          </figure>
-
-          <figure class="gallery-item" data-category="portraits">
-            <div class="gallery-item-inner">
-              <img src="assets/traditional-pochampally-queen.jpg" alt="Telangana woman in peacock-emerald and gold Pochampally Ikat silk saree with antique gold crown, brass vilakku lamp, and Bathukamma flowers" loading="lazy" />
-              <figcaption class="gallery-overlay">
-                <span>Royal Portrait</span>
-                <h4>Pochampally Silk &amp; Bathukamma</h4>
-              </figcaption>
-            </div>
-          </figure>
-
-          <figure class="gallery-item" data-category="portraits">
-            <div class="gallery-item-inner">
-              <img src="assets/traditional-diya-queen.jpg" alt="Radiant Telangana woman in deep maroon and gold Gadwal silk saree with Lakshmi temple jewelry holding a lit brass deepam" loading="lazy" />
-              <figcaption class="gallery-overlay">
-                <span>Traditional Portrait</span>
-                <h4>Maroon Gadwal &amp; Sacred Deepam</h4>
-              </figcaption>
-            </div>
-          </figure>
-
-          <figure class="gallery-item" data-category="stage">
-            <div class="gallery-item-inner">
-              <img src="assets/royal-crown-velvet.jpg" alt="Ornate antique gold royal pageant crown studded with rubies and emeralds on deep maroon velvet beside brass diyas" loading="lazy" />
-              <figcaption class="gallery-overlay">
-                <span>Crown &amp; Velvet</span>
-                <h4>The Royal Heritage Crown</h4>
-              </figcaption>
-            </div>
-          </figure>
-
-          <figure class="gallery-item" data-category="culture">
-            <div class="gallery-item-inner">
-              <img src="assets/culture-bathukamma.jpg" alt="Telangana women in Pochampally and Gadwal silk sarees celebrating Bathukamma with marigold and lotus flowers" loading="lazy" />
-              <figcaption class="gallery-overlay">
-                <span>Telangana Festival</span>
-                <h4>Bathukamma Floral Tradition</h4>
-              </figcaption>
-            </div>
-          </figure>
-
-          <figure class="gallery-item" data-category="portraits">
-            <div class="gallery-item-inner">
-              <img src="assets/dance-temple.jpg" alt="Graceful dancer in deep emerald silk saree with jasmine garland in front of a carved South Indian temple" loading="lazy" />
-              <figcaption class="gallery-overlay">
-                <span>Heritage Portrait</span>
-                <h4>Emerald Grace at the Temple</h4>
-              </figcaption>
-            </div>
-          </figure>
-
-          <figure class="gallery-item" data-category="stage">
-            <div class="gallery-item-inner">
-              <img src="assets/finale-charminar-stage.jpg" alt="Grand Finale heritage stage in Hyderabad featuring illuminated golden Charminar silhouette and maroon velvet drapes" loading="lazy" />
-              <figcaption class="gallery-overlay">
-                <span>Grand Finale Stage</span>
-                <h4>Golden Charminar Coronation</h4>
-              </figcaption>
-            </div>
-          </figure>
-
-          <figure class="gallery-item" data-category="culture">
-            <div class="gallery-item-inner">
-              <img src="assets/crown-1.jpg" alt="Intricate gold Goddess Lakshmi temple ornament studded with rubies and emeralds on deep crimson silk" loading="lazy" />
-              <figcaption class="gallery-overlay">
-                <span>Temple Jewelry</span>
-                <h4>Antique Lakshmi Gold Craft</h4>
-              </figcaption>
-            </div>
-          </figure>
-
-          <figure class="gallery-item" data-category="portraits">
-            <div class="gallery-item-inner">
-              <img src="assets/dance-1.jpg" alt="South Indian classical dancer in crimson and gold silk attire with temple jewelry and jasmine" loading="lazy" />
-              <figcaption class="gallery-overlay">
-                <span>Classical Talent</span>
-                <h4>Rhythm &amp; Mudra Elegance</h4>
-              </figcaption>
-            </div>
-          </figure>
-
-          <figure class="gallery-item" data-category="stage">
-            <div class="gallery-item-inner">
-              <img src="assets/diya-marigold.jpg" alt="Tiered golden peacock brass diya oil lamp glowing with warm golden bokeh" loading="lazy" />
-              <figcaption class="gallery-overlay">
-                <span>Sacred Lighting</span>
-                <h4>Auspicious Peacock Deepam</h4>
-              </figcaption>
-            </div>
-          </figure>
-
-          <figure class="gallery-item" data-category="culture">
-            <div class="gallery-item-inner">
-              <img src="assets/dance-2.jpg" alt="Classical performer in maroon and emerald silk costume with gold ornaments on stage" loading="lazy" />
-              <figcaption class="gallery-overlay">
-                <span>Stage Artistry</span>
-                <h4>Traditional Dance Expression</h4>
-              </figcaption>
-            </div>
-          </figure>
-
-          <figure class="gallery-item" data-category="stage">
-            <div class="gallery-item-inner">
-              <img src="assets/charminar-night-1.jpg" alt="Illuminated Charminar monument in Hyderabad at night" loading="lazy" />
-              <figcaption class="gallery-overlay">
-                <span>Hyderabad Icon</span>
-                <h4>Charminar Night Splendour</h4>
-              </figcaption>
-            </div>
-          </figure>
-
-          <figure class="gallery-item" data-category="culture">
-            <div class="gallery-item-inner">
-              <img src="assets/green-saree-jewel.jpg" alt="Indian woman in golden and emerald silk saree adorned with marigold flowers" loading="lazy" />
-              <figcaption class="gallery-overlay">
-                <span>Festive Silk</span>
-                <h4>Golden Marigold &amp; Zari</h4>
-              </figcaption>
-            </div>
-          </figure>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery Image Viewer">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Close Viewer">&times;</button>
-    <button class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous Image">&#8249;</button>
-    <div class="lightbox-content">
-      <img id="lightboxImg" src="" alt="" />
-      <p class="lightbox-caption" id="lightboxCaption"></p>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery Viewer">
+    <button class="lb-ctrl lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button class="lb-ctrl lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+    <div class="lb-box">
+      <img id="lbImg" src="" alt="" />
+      <p class="lb-caption" id="lbCaption"></p>
     </div>
-    <button class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next Image">&#8250;</button>
+    <button class="lb-ctrl lb-next" id="lbNext" aria-label="Next">&#8250;</button>
   </div>
 
   <!-- ========================================================================
-       I. FOOTER & CONTACT DETAILS
+       J. GRAND FOOTER
        ======================================================================== -->
-  <footer class="site-footer" id="contact">
-    <!-- Subtle Golden Charminar Illustration -->
-    <svg class="footer-charminar-art" viewBox="0 0 120 110" aria-hidden="true">
-      <use href="#icon-charminar"></use>
-    </svg>
-
+  <footer class="palace-footer" id="contact">
+    <svg class="footer-charminar" viewBox="0 0 120 110" aria-hidden="true"><use href="#s-charminar"></use></svg>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="#home" class="brand-logo">
-            <span class="brand-crest">
-              <svg viewBox="0 0 64 44" aria-hidden="true"><use href="#icon-crown"></use></svg>
-            </span>
-            <span class="brand-text">
-              <span class="brand-title gold-text">Mahaa Srimathi</span>
-              <span class="brand-sub">Telangana</span>
-            </span>
+          <a href="#home" class="brand">
+            <span class="brand-medallion"><svg viewBox="0 0 64 44" aria-hidden="true"><use href="#s-crown"></use></svg></span>
+            <span class="brand-name"><strong class="gold-metallic">Mahaa Srimathi</strong><span>Telangana</span></span>
           </a>
-          <p class="footer-brand-desc">
-            A prestigious traditional beauty, talent, and cultural pageant celebrating Telangana’s silk heritage, classical grace, family values, and inspiring women across the state.
+          <p class="footer-about">
+            A prestigious traditional beauty, talent, and cultural pageant celebrating Telangana’s silk heritage, Bathukamma grace, and inspiring women across the state.
           </p>
-          <div class="footer-tagline">Our Telangana &bull; Our Culture</div>
+          <div class="footer-motto">Our Telangana &bull; Our Culture</div>
         </div>
 
         <div class="footer-col">
-          <h4>Quick Links</h4>
-          <ul class="footer-links">
+          <h4>Palace Sections</h4>
+          <ul class="footer-nav">
             <li><a href="#home">Home</a></li>
-            <li><a href="#about">About &amp; Culture</a></li>
+            <li><a href="#heritage">Heritage &amp; Vision</a></li>
             <li><a href="#auditions">District Auditions</a></li>
-            <li><a href="#journey">The Royal Journey</a></li>
+            <li><a href="#journey">Royal Journey</a></li>
             <li><a href="#highlights">Exclusive Highlights</a></li>
-            <li><a href="#gallery">Traditional Gallery</a></li>
+            <li><a href="#gallery">Heritage Gallery</a></li>
             <li><a href="#register">Register Now</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Contact &amp; Finale Details</h4>
-          <div class="footer-contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <div>
-              <strong>Grand Finale Location</strong>
-              <span>Hyderabad, Telangana</span>
-            </div>
+          <h4>Grand Finale &amp; Contact</h4>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div><strong>Grand Finale Location</strong><span>Hyderabad, Telangana</span></div>
           </div>
-
-          <div class="footer-contact-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="2" y1="12" x2="22" y2="12" />
-              <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
-            </svg>
-            <div>
-              <strong>Official Website</strong>
-              <a href="https://www.srimathitelangana.com" target="_blank" rel="noopener noreferrer">www.srimathitelangana.com</a>
-            </div>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            <div><strong>Official Website</strong><a href="https://www.srimathitelangana.com" target="_blank" rel="noopener noreferrer">www.srimathitelangana.com</a></div>
           </div>
-
-          <div class="footer-contact-item">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-phone"></use></svg>
-            <div>
-              <strong>More Details Contact No.</strong>
-              <a href="tel:9966504449">9966504449</a>
-            </div>
+          <div class="contact-row">
+            <svg viewBox="0 0 24 24"><use href="#s-phone"></use></svg>
+            <div><strong>More Details Contact No.</strong><a href="tel:9966504449">9966504449</a></div>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
         <span>&copy; <strong>Mahaa Srimathi Telangana</strong> | Our Telangana, Our Culture</span>
-        <span>Crafted with Pride in Traditional Telangana Heritage</span>
+        <span>Royal Kakatiya &amp; Nizam Heritage Edition</span>
       </div>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Chat Button -->
+  <!-- Floating WhatsApp Button (Desktop) -->
   <a
-    href="https://wa.me/919966504449?text=Namaskaram!%20I%20would%20like%20to%20know%20more%20about%20Mahaa%20Srimathi%20Telangana."
+    href="https://wa.me/919966504449?text=Namaskaram!%20I%20would%20like%20details%20about%20Mahaa%20Srimathi%20Telangana."
     target="_blank"
     rel="noopener noreferrer"
-    class="floating-whatsapp"
-    aria-label="Chat on WhatsApp with Mahaa Srimathi Telangana"
+    class="wa-float"
+    aria-label="WhatsApp Chat"
   >
-    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#s-wa"></use></svg>
     <span>WhatsApp Us</span>
   </a>
 
   <!-- Thumb-Friendly Mobile Sticky Bar -->
-  <div class="mobile-sticky-bar" aria-label="Quick Mobile Actions">
-    <a href="tel:9966504449" class="btn btn-outline">
-      <svg width="14" height="14" aria-hidden="true"><use href="#icon-phone"></use></svg>
-      Call
-    </a>
-    <a
-      href="https://wa.me/919966504449?text=Namaskaram!%20I%20would%20like%20to%20know%20more%20about%20Mahaa%20Srimathi%20Telangana."
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn btn-emerald"
-    >
-      <svg width="15" height="15" fill="currentColor" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
-      WhatsApp
-    </a>
-    <a href="#register" class="btn btn-gold">Register</a>
+  <div class="mobile-bar" aria-label="Quick Mobile Actions">
+    <a href="tel:9966504449" class="btn btn-temple"><svg width="14" height="14" aria-hidden="true"><use href="#s-phone"></use></svg>Call</a>
+    <a href="https://wa.me/919966504449?text=Namaskaram!%20I%20would%20like%20details%20about%20Mahaa%20Srimathi%20Telangana." target="_blank" rel="noopener noreferrer" class="btn btn-teal"><svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#s-wa"></use></svg>WhatsApp</a>
+    <a href="#register" class="btn btn-gold">Apply</a>
   </div>
 
   <script src="script.js"></script>
