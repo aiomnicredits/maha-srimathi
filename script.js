@@ -135,10 +135,10 @@ function initHeritageTabs() {
   const content = {
     handloom: {
       title: 'Handloom Silk & Temple Gold',
-      text: 'Every contestant celebrates Telangana’s living loom traditions — Pochampally Ikat, Gadwal, Narayanpet, and Kanjeevaram silk sarees — paired with Kemp temple harams, vaddanams, fragrant jasmine gajras, and auspicious kumkum bindis.',
-      tags: ['Pochampally Ikat', 'Gadwal Zari', 'Temple Jewelry', 'Jasmine Gajra'],
-      main: 'assets/gold-jewelry-platter.jpg',
-      overlap: 'assets/emerald-bangles-mehndi.jpg',
+      text: 'Every contestant celebrates Telangana’s living loom traditions — Pattu Langa Voni half-sarees, Pochampally Ikat, Gadwal, Narayanpet, and Kanjeevaram silk sarees — paired with Kemp temple harams, vaddanams, fragrant jasmine gajras, and auspicious kumkum bindis.',
+      tags: ['Pattu Langa Voni', 'Pochampally Ikat', 'Gadwal Zari', 'Temple Jewelry'],
+      main: 'assets/langa-voni-duo.jpg',
+      overlap: 'assets/royal-mirror-bride.jpg',
     },
     talent: {
       title: 'Classical Art, Dance & Soulful Eloquence',
